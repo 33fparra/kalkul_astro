@@ -1,0 +1,314 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const banks = [
+  { name: 'OTP Bank', rate_ALL: 3.25, rate_EUR: 2.90, afati: 30, paradhenie: 20, badge: 'Norma më e ulët EUR' },
+  { name: 'Intesa Sanpaolo', rate_ALL: 3.60, rate_EUR: 3.00, afati: 30, paradhenie: 20, badge: null },
+  { name: 'Raiffeisen', rate_ALL: 4.00, rate_EUR: 3.50, afati: 20, paradhenie: 25, badge: null },
+  { name: 'Credins', rate_ALL: 4.50, rate_EUR: 4.00, afati: 25, paradhenie: 20, badge: null },
+];
+
+const blogPosts = [
+  {
+    slug: 'profesionet-me-te-paguara-shqiperi-2025',
+    title: 'Profesionet më të paguara në Shqipëri 2025',
+    category: 'Paga & Tatim',
+    date: '15 Maj 2025',
+    excerpt: 'IT, Mjekësi apo Drejtësi? Zbuloni cilat profesione paguajnë më shumë dhe sa është paga reale.',
+    emoji: '💼'
+  },
+  {
+    slug: 'si-te-llogarisesh-pagen-neto',
+    title: 'Si të llogarisësh pagën neto hap pas hapi',
+    category: 'Paga & Tatim',
+    date: '8 Maj 2025',
+    excerpt: 'Udhëzues i plotë për të kuptuar ISSH, sigurimet dhe tatimin mbi të ardhurat në Shqipëri.',
+    emoji: '📊'
+  },
+  {
+    slug: 'cfare-banke-te-zgjedhesh-hipoteke-2025',
+    title: 'Çfarë bankë të zgjedhësh për hipotekë në 2025',
+    category: 'Hipoteka & Prona',
+    date: '1 Maj 2025',
+    excerpt: 'Krahasim i detajuar i kushteve të hipotekës nga bankat kryesore shqiptare — OTP, Raiffeisen, Intesa dhe Credins.',
+    emoji: '🏠'
+  }
+];
+
+const countries = [
+  { flag: '🇦🇱', name: 'Shqipëri', avg: 560, color: 'bg-primary' },
+  { flag: '🇮🇹', name: 'Itali', avg: 1800, color: 'bg-emerald-500' },
+  { flag: '🇩🇪', name: 'Gjermani', avg: 2200, color: 'bg-violet-500' },
+  { flag: '🇺🇸', name: 'SHBA', avg: 3500, color: 'bg-amber-500' },
+];
+const maxSalary = Math.max(...countries.map(c => c.avg));
+---
+
+<Layout
+  title="kalkul.al — Llogaritësi i Pagës dhe Hipotekës në Shqipëri"
+  description="Llogarit pagën tënde neto dhe këstin e hipotekës. Krahaso bankat shqiptare. Mjete financiare falas për shqiptarët."
+>
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-white border-b border-border">
+      <!-- Subtle grid background -->
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:40px_40px] opacity-40"></div>
+      <!-- Blue accent top -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-blue-400 to-primary"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="max-w-3xl">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 bg-primary-light text-primary text-xs font-semibold px-3 py-1.5 rounded-full mb-6 border border-primary/20">
+            <span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+            Falas · I përditësuar 2025
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-text-main leading-tight tracking-tight mb-5">
+            Llogarit pagën
+            <br />dhe hipotekën
+            <span class="text-primary"> tënde</span>
+          </h1>
+          <p class="text-lg text-text-muted mb-8 max-w-xl leading-relaxed">
+            Mjetet financiare më të thjeshta për shqiptarët. Rezultat i menjëhershëm, pa regjistrim, plotësisht falas.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="/paga"
+              class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-3 rounded-xl transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
+            >
+              <span>💵</span> Llogarit Pagën
+            </a>
+            <a
+              href="/hipoteka"
+              class="inline-flex items-center gap-2 bg-white hover:bg-surface text-text-main font-semibold px-6 py-3 rounded-xl border border-border transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
+            >
+              <span>🏠</span> Llogarit Hipotekën
+            </a>
+          </div>
+
+          <!-- Stats row -->
+          <div class="flex flex-wrap gap-6 mt-10 pt-8 border-t border-border">
+            <div>
+              <div class="text-2xl font-bold text-text-main">4</div>
+              <div class="text-xs text-text-muted">Banka krahasohen</div>
+            </div>
+            <div class="w-px bg-border"></div>
+            <div>
+              <div class="text-2xl font-bold text-text-main">7</div>
+              <div class="text-xs text-text-muted">Vende ndërkombëtare</div>
+            </div>
+            <div class="w-px bg-border"></div>
+            <div>
+              <div class="text-2xl font-bold text-text-main">100%</div>
+              <div class="text-xs text-text-muted">Falas & pa regjistrim</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bank Comparator (visible above fold on desktop) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-xl font-bold text-text-main">Normat e Hipotekës — Bankat Shqiptare</h2>
+          <p class="text-sm text-text-muted mt-1">Të dhëna indikative · Maj 2025</p>
+        </div>
+        <a href="/bankat" class="text-sm text-primary font-medium hover:underline flex items-center gap-1">
+          Shiko të gjitha
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-border shadow-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-surface border-b border-border">
+                <th class="text-left px-5 py-3.5 font-semibold text-text-muted text-xs uppercase tracking-wider">Banka</th>
+                <th class="text-right px-5 py-3.5 font-semibold text-text-muted text-xs uppercase tracking-wider">Norma ALL</th>
+                <th class="text-right px-5 py-3.5 font-semibold text-text-muted text-xs uppercase tracking-wider">Norma EUR</th>
+                <th class="text-right px-5 py-3.5 font-semibold text-text-muted text-xs uppercase tracking-wider">Afati max</th>
+                <th class="text-right px-5 py-3.5 font-semibold text-text-muted text-xs uppercase tracking-wider">Paradhënie</th>
+                <th class="px-5 py-3.5"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {banks.map((bank, i) => (
+                <tr class={`border-b border-border last:border-0 hover:bg-surface/60 transition-colors ${i === 0 ? 'bg-success-light/30' : ''}`}>
+                  <td class="px-5 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center text-xs font-bold text-primary">
+                        {bank.name.charAt(0)}
+                      </div>
+                      <div>
+                        <div class="font-semibold text-text-main">{bank.name}</div>
+                        {bank.badge && (
+                          <span class="inline-block text-xs text-success font-medium bg-success-light px-2 py-0.5 rounded-full mt-0.5">{bank.badge}</span>
+                        )}
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <span class="font-mono font-semibold text-text-main">{bank.rate_ALL}%</span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <span class={`font-mono font-bold ${i === 0 ? 'text-success' : 'text-text-main'}`}>{bank.rate_EUR}%</span>
+                  </td>
+                  <td class="px-5 py-4 text-right text-text-muted">{bank.afati} vjet</td>
+                  <td class="px-5 py-4 text-right text-text-muted">{bank.paradhenie}%</td>
+                  <td class="px-5 py-4 text-right">
+                    <a href="/hipoteka" class="text-xs text-primary font-medium hover:underline">Llogarit →</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="text-xs text-text-muted mt-3">* Të dhënat janë indikative. Kontaktoni bankën për kushte zyrtare.</p>
+    </section>
+
+    <!-- Two main tool cards -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Salary card -->
+        <a href="/paga" class="group bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all p-6 flex gap-5">
+          <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 group-hover:bg-primary/15 transition-colors">💵</div>
+          <div>
+            <h3 class="text-lg font-bold text-text-main mb-1">Llogaritësi i Pagës Neto</h3>
+            <p class="text-sm text-text-muted mb-3">Fut pagën bruto dhe shiko saktësisht sa merr neto pas ISSH, sigurimeve dhe tatimit.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-primary-light text-primary px-2 py-1 rounded-lg font-medium">ISSH 9.5%</span>
+              <span class="text-xs bg-primary-light text-primary px-2 py-1 rounded-lg font-medium">Sigurime 1.7%</span>
+              <span class="text-xs bg-primary-light text-primary px-2 py-1 rounded-lg font-medium">Tatimi progresiv</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Mortgage card -->
+        <a href="/hipoteka" class="group bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all p-6 flex gap-5">
+          <div class="w-14 h-14 bg-success/10 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 group-hover:bg-success/15 transition-colors">🏠</div>
+          <div>
+            <h3 class="text-lg font-bold text-text-main mb-1">Llogaritësi i Hipotekës</h3>
+            <p class="text-sm text-text-muted mb-3">Llogarit këstin mujor, totalin e interesave dhe krahaso automatikisht 4 bankat kryesore.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-success-light text-success px-2 py-1 rounded-lg font-medium">OTP · Intesa</span>
+              <span class="text-xs bg-success-light text-success px-2 py-1 rounded-lg font-medium">Raiffeisen · Credins</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- International comparison preview -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+      <div class="bg-white rounded-2xl border border-border shadow-card p-6 sm:p-8">
+        <div class="flex items-start justify-between mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-text-main">Si krahasohet paga shqiptare me botën?</h2>
+            <p class="text-sm text-text-muted mt-1">Paga mesatare mujore neto (EUR) · 2025</p>
+          </div>
+          <a href="/krahasim" class="hidden sm:flex items-center gap-1 text-sm text-primary font-medium hover:underline">
+            Krahaso sipas profesionit
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="space-y-4">
+          {countries.map(c => (
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2 w-32 flex-shrink-0">
+                <span class="text-xl">{c.flag}</span>
+                <span class="text-sm font-medium text-text-main">{c.name}</span>
+              </div>
+              <div class="flex-1 bg-surface rounded-full h-7 overflow-hidden">
+                <div
+                  class={`${c.color} h-full rounded-full flex items-center justify-end pr-3 transition-all duration-700`}
+                  style={`width: ${Math.round((c.avg / maxSalary) * 100)}%`}
+                >
+                  <span class="text-xs font-mono font-bold text-white">€{c.avg.toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <a href="/krahasim" class="mt-6 inline-flex items-center gap-2 text-sm text-primary font-semibold hover:underline sm:hidden">
+          Krahaso sipas profesionit →
+        </a>
+      </div>
+    </section>
+
+    <!-- Professionals section -->
+    <section class="bg-white border-y border-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <h2 class="text-xl font-bold text-text-main mb-2">Ekspertë Financiarë</h2>
+        <p class="text-sm text-text-muted mb-6">Kontaktoni profesionistët e besuar për këshilla personale</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-center gap-4 p-4 rounded-xl border border-border hover:border-primary/30 hover:bg-primary-light/30 transition-all">
+            <div class="w-12 h-12 bg-gradient-to-br from-violet-400 to-violet-600 rounded-full flex items-center justify-center text-white font-bold text-lg">A</div>
+            <div>
+              <div class="font-semibold text-text-main">Adela Hoxha</div>
+              <div class="text-sm text-text-muted">Avokate · Tiranë</div>
+              <div class="text-xs text-primary mt-0.5">Kontrata, prona, hipoteka</div>
+            </div>
+            <div class="ml-auto">
+              <span class="w-2 h-2 bg-success rounded-full block"></span>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4 rounded-xl border border-border hover:border-primary/30 hover:bg-primary-light/30 transition-all">
+            <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white font-bold text-lg">B</div>
+            <div>
+              <div class="font-semibold text-text-main">Burak Osmani</div>
+              <div class="text-sm text-text-muted">Kontabilist · Tiranë</div>
+              <div class="text-xs text-primary mt-0.5">Tatim, pagë, kontabilitet</div>
+            </div>
+            <div class="ml-auto">
+              <span class="w-2 h-2 bg-success rounded-full block"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-text-main">Artikujt e fundit</h2>
+        <a href="/blog" class="text-sm text-primary font-medium hover:underline flex items-center gap-1">
+          Shiko të gjitha
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {blogPosts.map(post => (
+          <a
+            href={`/blog/${post.slug}`}
+            class="group bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all overflow-hidden"
+          >
+            <div class="h-32 bg-gradient-to-br from-primary-light to-surface flex items-center justify-center text-5xl">
+              {post.emoji}
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-xs text-primary font-semibold bg-primary-light px-2 py-0.5 rounded-full">{post.category}</span>
+                <span class="text-xs text-text-muted">{post.date}</span>
+              </div>
+              <h3 class="font-bold text-text-main mb-2 group-hover:text-primary transition-colors leading-snug">{post.title}</h3>
+              <p class="text-sm text-text-muted line-clamp-2">{post.excerpt}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,121 @@
+---
+const currentPath = Astro.url.pathname;
+const isEn = currentPath.startsWith('/en');
+const isEs = currentPath.startsWith('/es');
+
+const prefix = isEn ? '/en' : '';
+const homeHref = isEn ? '/en/' : '/';
+
+const navLinks = [
+  { href: `${prefix}/paga`, label: isEn ? 'Salary' : 'Paga', icon: '💵' },
+  { href: `${prefix}/hipoteka`, label: isEn ? 'Mortgage' : 'Hipoteka', icon: '🏠' },
+  { href: `${prefix}/bankat`, label: isEn ? 'Banks' : 'Bankat', icon: '🏦' },
+  { href: `${prefix}/krahasim`, label: isEn ? 'Compare' : 'Krahasim', icon: '🌍' },
+  { href: `${prefix}/blog`, label: 'Blog', icon: '📝' },
+];
+
+function isActive(href: string) {
+  return currentPath === href || currentPath.startsWith(href + '/');
+}
+
+// Language switcher: SQ <-> EN (context-aware)
+let sqHref = '/';
+let enHref = '/en/';
+const currentLang = isEn ? 'en' : 'sq';
+
+if (isEn) {
+  sqHref = currentPath.replace(/^\/en/, '') || '/';
+} else if (!isEs) {
+  enHref = '/en' + currentPath;
+}
+---
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href={homeHref} class="flex items-center gap-2 group">
+        <img src="/favicon.svg" alt="kalkul.al" class="w-8 h-8 rounded-lg" />
+        <span class="font-bold text-xl text-text-main tracking-tight">kalkul<span class="text-primary">.al</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
+              isActive(link.href)
+                ? 'bg-primary-light text-primary'
+                : 'text-text-muted hover:text-text-main hover:bg-surface'
+            }`}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Right side -->
+      <div class="flex items-center gap-2">
+        <!-- Language toggle -->
+        <div class="hidden sm:flex items-center border border-border rounded-lg overflow-hidden text-sm font-medium">
+          <a
+            href={sqHref}
+            class={`px-3 py-1.5 flex items-center gap-1.5 transition-colors ${currentLang === 'sq' ? 'bg-primary text-white' : 'text-text-muted hover:bg-surface'}`}
+          >
+            🇦🇱 SQ
+          </a>
+          <a
+            href={enHref}
+            class={`px-3 py-1.5 flex items-center gap-1.5 transition-colors ${currentLang === 'en' ? 'bg-primary text-white' : 'text-text-muted hover:bg-surface'}`}
+          >
+            🇬🇧 EN
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden p-2 rounded-lg hover:bg-surface transition-colors"
+          aria-label="Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 space-y-1">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+            isActive(link.href)
+              ? 'bg-primary-light text-primary'
+              : 'text-text-muted hover:bg-surface hover:text-text-main'
+          }`}
+        >
+          <span class="text-base">{link.icon}</span>
+          {link.label}
+        </a>
+      ))}
+      <div class="flex gap-2 pt-2 border-t border-border mt-2">
+        <a href={sqHref} class={`flex-1 text-center py-2 text-sm rounded-lg transition-colors ${currentLang === 'sq' ? 'bg-primary text-white' : 'hover:bg-surface'}`}>🇦🇱 Shqip</a>
+        <a href={enHref} class={`flex-1 text-center py-2 text-sm rounded-lg transition-colors ${currentLang === 'en' ? 'bg-primary text-white' : 'hover:bg-surface'}`}>🇬🇧 English</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>

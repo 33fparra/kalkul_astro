@@ -1,0 +1,190 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const banks = [
+  { name: 'OTP Bank', rate_eur: 2.90, rate_all: 3.25, term: 30, down: 20, badge: 'Lowest rate' },
+  { name: 'Intesa Sanpaolo', rate_eur: 3.00, rate_all: 3.60, term: 30, down: 20, badge: null },
+  { name: 'Raiffeisen', rate_eur: 3.50, rate_all: 4.00, term: 20, down: 25, badge: null },
+  { name: 'Credins', rate_eur: 4.00, rate_all: 4.50, term: 25, down: 20, badge: null },
+];
+---
+
+<Layout
+  title="kalkul.al — Free Financial Tools for Albania 2025"
+  description="Calculate your net salary, mortgage payment and compare Albanian banks. Free, instant, no registration required."
+>
+  <Header />
+
+  <main>
+
+    <!-- Hero -->
+    <section class="relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-white overflow-hidden">
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:64px_64px] opacity-40"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary-light border border-primary/20 px-3 py-1.5 rounded-full mb-6">
+            🇦🇱 Albania's #1 Financial Calculator
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold text-text-main leading-tight mb-5">
+            Know exactly<br/><span class="text-primary">what you earn</span><br/>in Albania
+          </h1>
+          <p class="text-lg text-text-muted mb-8 max-w-xl leading-relaxed">
+            Net salary calculator, mortgage comparison, and international benchmarks — all free, instant, no sign-up needed.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/en/paga" class="bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-95">
+              Calculate Net Salary →
+            </a>
+            <a href="/en/hipoteka" class="bg-white border border-border hover:bg-surface text-text-main font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-all">
+              Mortgage Calculator
+            </a>
+          </div>
+          <div class="flex items-center gap-6 mt-8 text-sm text-text-muted">
+            <span class="flex items-center gap-1.5"><span class="text-success font-bold text-base">✓</span> 100% Free</span>
+            <span class="flex items-center gap-1.5"><span class="text-success font-bold text-base">✓</span> No registration</span>
+            <span class="flex items-center gap-1.5"><span class="text-success font-bold text-base">✓</span> Real-time results</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bank rates table -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="flex items-end justify-between mb-5">
+        <div>
+          <div class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">Live data · May 2025</div>
+          <h2 class="text-2xl font-bold text-text-main">Albanian Bank Mortgage Rates</h2>
+        </div>
+        <a href="/en/bankat" class="text-sm text-primary font-semibold hover:underline hidden sm:block">View all →</a>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-border shadow-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-surface border-b border-border">
+                <th class="text-left px-5 py-4 text-xs font-semibold text-text-muted uppercase tracking-wider">Bank</th>
+                <th class="text-right px-5 py-4 text-xs font-semibold text-text-muted uppercase tracking-wider">EUR Rate</th>
+                <th class="text-right px-5 py-4 text-xs font-semibold text-text-muted uppercase tracking-wider">ALL Rate</th>
+                <th class="text-right px-5 py-4 text-xs font-semibold text-text-muted uppercase tracking-wider">Max Term</th>
+                <th class="text-center px-5 py-4 text-xs font-semibold text-text-muted uppercase tracking-wider">Calculate</th>
+              </tr>
+            </thead>
+            <tbody>
+              {banks.map((bank, i) => (
+                <tr class={`border-b border-border last:border-0 hover:bg-surface/60 transition-colors ${i === 0 ? 'bg-success-light/20' : ''}`}>
+                  <td class="px-5 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-xs font-bold text-primary">
+                        {bank.name.charAt(0)}
+                      </div>
+                      <div>
+                        <div class="font-semibold text-text-main">{bank.name}</div>
+                        {bank.badge && <span class="text-xs text-success font-medium">{bank.badge}</span>}
+                      </div>
+                    </div>
+                  </td>
+                  <td class={`px-5 py-4 text-right font-mono font-bold text-lg ${i === 0 ? 'text-success' : 'text-text-main'}`}>{bank.rate_eur}%</td>
+                  <td class="px-5 py-4 text-right font-mono text-text-muted">{bank.rate_all}%</td>
+                  <td class="px-5 py-4 text-right font-mono text-text-muted">{bank.term} yrs</td>
+                  <td class="px-5 py-4 text-center">
+                    <a href="/en/hipoteka" class="text-xs text-primary font-semibold bg-primary-light hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-colors">
+                      Calculate →
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+      <h2 class="text-2xl font-bold text-text-main mb-6">All financial tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          { emoji: '💵', title: 'Net Salary', desc: 'Calculate take-home pay after social security and income tax.', href: '/en/paga' },
+          { emoji: '🏠', title: 'Mortgage', desc: 'Monthly payment + full bank comparison in one click.', href: '/en/hipoteka' },
+          { emoji: '🏦', title: 'Banks', desc: 'Full mortgage rate table from all major Albanian banks.', href: '/en/bankat' },
+          { emoji: '🌍', title: 'World Compare', desc: 'How does your Albanian salary stack up globally?', href: '/en/krahasim' },
+        ].map(tool => (
+          <a href={tool.href} class="group bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all overflow-hidden">
+            <div class="h-24 bg-gradient-to-br from-primary-light to-surface flex items-center justify-center text-4xl border-b border-border">
+              {tool.emoji}
+            </div>
+            <div class="p-5">
+              <div class="font-bold text-text-main mb-1 group-hover:text-primary transition-colors">{tool.title}</div>
+              <div class="text-sm text-text-muted">{tool.desc}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Salary context -->
+    <section class="bg-surface border-y border-border py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary-light px-3 py-1.5 rounded-full mb-4">
+              International Comparison
+            </div>
+            <h2 class="text-2xl font-bold text-text-main mb-3">How Albania compares globally</h2>
+            <p class="text-text-muted leading-relaxed mb-5">
+              The average Albanian net salary is around <strong class="text-text-main">€560/month</strong>. While Germany and Switzerland pay 5–10× more, the cost of living difference means real purchasing power is often closer than it appears.
+            </p>
+            <a href="/en/krahasim" class="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:underline">
+              See full international comparison →
+            </a>
+          </div>
+          <div class="space-y-3">
+            {[
+              { country: '🇦🇱 Albania', eur: 560, max: 5200 },
+              { country: '🇬🇷 Greece', eur: 1100, max: 5200 },
+              { country: '🇮🇹 Italy', eur: 1800, max: 5200 },
+              { country: '🇩🇪 Germany', eur: 2600, max: 5200 },
+              { country: '🇨🇭 Switzerland', eur: 5200, max: 5200 },
+            ].map(c => (
+              <div class="flex items-center gap-3">
+                <span class="w-32 text-sm text-text-muted flex-shrink-0">{c.country}</span>
+                <div class="flex-1 bg-white rounded-full h-7 overflow-hidden border border-border">
+                  <div
+                    class="bg-primary h-full rounded-full flex items-center justify-end pr-2.5"
+                    style={`width: ${Math.round((c.eur / c.max) * 100)}%`}
+                  >
+                    <span class="text-xs text-white font-mono font-bold">€{c.eur.toLocaleString()}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">
+        {[
+          { value: '4', label: 'Banks compared', sub: 'OTP, Intesa, Raiffeisen, Credins' },
+          { value: '7', label: 'Countries', sub: 'In international comparison' },
+          { value: '6', label: 'Professions', sub: 'Salary benchmarks' },
+          { value: '100%', label: 'Free forever', sub: 'No limits, no login' },
+        ].map(stat => (
+          <div class="bg-white rounded-2xl border border-border shadow-card p-5 text-center">
+            <div class="text-3xl font-bold text-primary font-mono mb-1">{stat.value}</div>
+            <div class="text-sm font-semibold text-text-main mb-0.5">{stat.label}</div>
+            <div class="text-xs text-text-muted">{stat.sub}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,338 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const countries = [
+  { flag: '🇦🇱', name: 'Shqipëri', code: 'AL', avg_eur: 560, min_eur: 220, color: 'bg-primary' },
+  { flag: '🇬🇷', name: 'Greqi', code: 'GR', avg_eur: 1100, min_eur: 830, color: 'bg-cyan-500' },
+  { flag: '🇮🇹', name: 'Itali', code: 'IT', avg_eur: 1800, min_eur: 1054, color: 'bg-emerald-500' },
+  { flag: '🇩🇪', name: 'Gjermani', code: 'DE', avg_eur: 2600, min_eur: 2054, color: 'bg-violet-500' },
+  { flag: '🇨🇭', name: 'Zvicër', code: 'CH', avg_eur: 5200, min_eur: 3400, color: 'bg-red-500' },
+  { flag: '🇬🇧', name: 'Britani', code: 'GB', avg_eur: 2900, min_eur: 1700, color: 'bg-indigo-500' },
+  { flag: '🇺🇸', name: 'SHBA', code: 'US', avg_eur: 3800, min_eur: 1200, color: 'bg-amber-500' },
+];
+
+const professions = [
+  {
+    id: 'mjek',
+    label: 'Mjek',
+    emoji: '🩺',
+    data: { AL: 900, GR: 2800, IT: 3200, DE: 4500, CH: 8000, GB: 4200, US: 6000 }
+  },
+  {
+    id: 'inxhinier',
+    label: 'Inxhinier',
+    emoji: '⚙️',
+    data: { AL: 700, GR: 1500, IT: 2200, DE: 3800, CH: 6500, GB: 3500, US: 5500 }
+  },
+  {
+    id: 'mesues',
+    label: 'Mësues',
+    emoji: '📚',
+    data: { AL: 500, GR: 1100, IT: 1600, DE: 3200, CH: 5200, GB: 2800, US: 3500 }
+  },
+  {
+    id: 'it',
+    label: 'IT / Dev',
+    emoji: '💻',
+    data: { AL: 1100, GR: 2000, IT: 2800, DE: 4500, CH: 7500, GB: 4000, US: 7000 }
+  },
+  {
+    id: 'jurist',
+    label: 'Jurist',
+    emoji: '⚖️',
+    data: { AL: 650, GR: 1400, IT: 2000, DE: 3000, CH: 5500, GB: 3200, US: 5000 }
+  },
+  {
+    id: 'kontabilist',
+    label: 'Kontabilist',
+    emoji: '📊',
+    data: { AL: 580, GR: 1200, IT: 1800, DE: 2800, CH: 4800, GB: 2900, US: 4200 }
+  },
+];
+
+const maxSalary = Math.max(...countries.map(c => c.avg_eur));
+---
+
+<Layout
+  title="Krahasim Pagash: Shqipëri vs Evropë vs SHBA 2025 | kalkul.al"
+  description="Krahaso pagat në Shqipëri me Italinë, Gjermaninë dhe SHBA-në. Shiko diferencën sipas profesionit."
+>
+  <Header />
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-text-muted mb-2">
+        <a href="/" class="hover:text-primary transition-colors">Kreu</a>
+        <span>›</span>
+        <span class="text-text-main font-medium">Krahasim</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-text-main">Krahasim Ndërkombëtar i Pagave</h1>
+      <p class="text-text-muted mt-2">Si krahasohet paga shqiptare me Evropën dhe SHBA-në sipas profesionit?</p>
+    </div>
+
+    <!-- Profession selector -->
+    <div class="bg-white rounded-2xl border border-border shadow-card p-5 mb-6">
+      <h2 class="text-sm font-semibold text-text-muted uppercase tracking-wider mb-3">Zgjidh profesionin tënd</h2>
+      <div class="flex flex-wrap gap-2" id="profession-btns">
+        {professions.map((p, i) => (
+          <button
+            data-profession={p.id}
+            class={`profession-btn flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl border transition-all ${i === 0 ? 'active-profession bg-primary text-white border-primary' : 'text-text-muted border-border bg-surface hover:border-primary/50 hover:text-primary'}`}
+          >
+            <span>{p.emoji}</span>
+            {p.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Main comparison bars -->
+    <div class="bg-white rounded-2xl border border-border shadow-card p-6 sm:p-8 mb-6">
+      <div class="flex items-start justify-between mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-text-main" id="chart-title">Paga mesatare — Mjek (EUR neto/muaj)</h2>
+          <p class="text-sm text-text-muted mt-0.5" id="chart-subtitle">Krahasim ndërkombëtar · Të dhëna 2025</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="show-avg" class="view-btn active-view text-xs px-3 py-1.5 rounded-lg border font-medium transition-all">Mesatare</button>
+          <button id="show-min" class="view-btn text-xs px-3 py-1.5 rounded-lg border font-medium transition-all text-text-muted border-border bg-surface">Minimale</button>
+        </div>
+      </div>
+
+      <div class="space-y-5" id="comparison-bars">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-2xl border border-border shadow-card overflow-hidden mb-8">
+      <div class="px-5 py-4 border-b border-border">
+        <h3 class="font-semibold text-text-main">Tabela krahasuese e detajuar</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-surface border-b border-border text-xs text-text-muted uppercase tracking-wider">
+              <th class="text-left px-5 py-3">Vendi</th>
+              <th class="text-right px-5 py-3">Paga Mesatare</th>
+              <th class="text-right px-5 py-3">Paga Minimale</th>
+              <th class="text-right px-5 py-3">Diferenca vs 🇦🇱</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Cost of living context -->
+    <div class="bg-white rounded-2xl border border-border shadow-card p-6 sm:p-8 mb-8">
+      <h2 class="text-lg font-bold text-text-main mb-1">Çfarë mund të blesh me pagën tënde?</h2>
+      <p class="text-sm text-text-muted mb-6">Krahasim i kostos së jetesës — Tiranë vs qytetet europiane</p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-xs text-text-muted uppercase tracking-wider border-b border-border">
+              <th class="text-left pb-3">Shpenzimi</th>
+              <th class="text-right pb-3">🇦🇱 Tiranë</th>
+              <th class="text-right pb-3">🇮🇹 Milano</th>
+              <th class="text-right pb-3">🇩🇪 Berlin</th>
+              <th class="text-right pb-3">🇺🇸 NYC</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            {[
+              { item: 'Qira 1BD qendër', tirana: '€250–400', milano: '€1,200–1,800', berlin: '€1,000–1,500', nyc: '€2,500–3,500' },
+              { item: 'Ushqime mujore', tirana: '€100–150', milano: '€300–400', berlin: '€250–350', nyc: '€400–600' },
+              { item: 'Transport publik', tirana: '€10–15', milano: '€39', berlin: '€86', nyc: '€110' },
+              { item: 'Restoran (2 veta)', tirana: '€15–25', milano: '€60–100', berlin: '€40–70', nyc: '€80–120' },
+            ].map(row => (
+              <tr class="hover:bg-surface/50">
+                <td class="py-3 text-text-main font-medium">{row.item}</td>
+                <td class="py-3 text-right font-mono text-primary">{row.tirana}</td>
+                <td class="py-3 text-right font-mono text-text-muted">{row.milano}</td>
+                <td class="py-3 text-right font-mono text-text-muted">{row.berlin}</td>
+                <td class="py-3 text-right font-mono text-text-muted">{row.nyc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-5 bg-surface rounded-xl p-4 border border-border">
+        <p class="text-sm text-text-muted">
+          <strong class="text-text-main">Konkluzion:</strong> Edhe pse paga në Gjermani apo SHBA është 5–10x më e lartë, kostoja e jetesës është gjithashtu 3–6x më e lartë. Fuqia blerëse reale e ndryshme shumë pak — por cilësia e shërbimeve publike ndryshon ndjeshëm.
+        </p>
+      </div>
+    </div>
+
+    <!-- Migration CTA -->
+    <div class="bg-gradient-to-r from-primary to-blue-600 rounded-2xl p-6 sm:p-8 text-white">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold mb-2">Po mendon të emigrosh?</h2>
+          <p class="text-blue-100 text-sm leading-relaxed mb-4">
+            Para çdo vendimi, llogarit pagën neto në Shqipëri dhe krahaso me opsionet e tua. Shpesh diferenca reale është më e vogël nga sa duket.
+          </p>
+          <a href="/paga" class="inline-flex items-center gap-2 bg-white text-primary hover:bg-blue-50 font-semibold px-5 py-2.5 rounded-xl transition-all text-sm">
+            Llogarit pagën neto tënde →
+          </a>
+        </div>
+        <div class="text-5xl hidden sm:block">✈️</div>
+      </div>
+    </div>
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .active-view { @apply bg-primary text-white border-primary; }
+  .view-btn { @apply transition-all; }
+</style>
+
+<script>
+  const professions = [
+    { id: 'mjek', label: 'Mjek', emoji: '🩺', data: { AL: 900, GR: 2800, IT: 3200, DE: 4500, CH: 8000, GB: 4200, US: 6000 } },
+    { id: 'inxhinier', label: 'Inxhinier', emoji: '⚙️', data: { AL: 700, GR: 1500, IT: 2200, DE: 3800, CH: 6500, GB: 3500, US: 5500 } },
+    { id: 'mesues', label: 'Mësues', emoji: '📚', data: { AL: 500, GR: 1100, IT: 1600, DE: 3200, CH: 5200, GB: 2800, US: 3500 } },
+    { id: 'it', label: 'IT / Dev', emoji: '💻', data: { AL: 1100, GR: 2000, IT: 2800, DE: 4500, CH: 7500, GB: 4000, US: 7000 } },
+    { id: 'jurist', label: 'Jurist', emoji: '⚖️', data: { AL: 650, GR: 1400, IT: 2000, DE: 3000, CH: 5500, GB: 3200, US: 5000 } },
+    { id: 'kontabilist', label: 'Kontabilist', emoji: '📊', data: { AL: 580, GR: 1200, IT: 1800, DE: 2800, CH: 4800, GB: 2900, US: 4200 } },
+  ];
+
+  const countries = [
+    { flag: '🇦🇱', name: 'Shqipëri', code: 'AL', avg: 560, min: 220, color: 'bg-primary' },
+    { flag: '🇬🇷', name: 'Greqi', code: 'GR', avg: 1100, min: 830, color: 'bg-cyan-500' },
+    { flag: '🇮🇹', name: 'Itali', code: 'IT', avg: 1800, min: 1054, color: 'bg-emerald-500' },
+    { flag: '🇬🇧', name: 'Britani', code: 'GB', avg: 2900, min: 1700, color: 'bg-indigo-500' },
+    { flag: '🇩🇪', name: 'Gjermani', code: 'DE', avg: 2600, min: 2054, color: 'bg-violet-500' },
+    { flag: '🇨🇭', name: 'Zvicër', code: 'CH', avg: 5200, min: 3400, color: 'bg-red-500' },
+    { flag: '🇺🇸', name: 'SHBA', code: 'US', avg: 3800, min: 1200, color: 'bg-amber-500' },
+  ];
+
+  let currentProfession = professions[0];
+  let showAvg = true;
+
+  function renderBars() {
+    const barsEl = document.getElementById('comparison-bars');
+    if (!barsEl) return;
+
+    const values = countries.map(c => ({
+      ...c,
+      value: showAvg ? (currentProfession.data[c.code as keyof typeof currentProfession.data] || c.avg) : c.min
+    }));
+
+    const maxVal = Math.max(...values.map(v => v.value));
+
+    barsEl.innerHTML = values.map((c, i) => {
+      const pct = Math.round((c.value / maxVal) * 100);
+      const alVal = showAvg ? (currentProfession.data['AL'] || 560) : 220;
+      const diff = Math.round(((c.value - alVal) / alVal) * 100);
+      const diffText = i === 0 ? '<span class="text-xs text-primary font-semibold">Baza</span>' :
+        diff > 0 ? `<span class="text-xs text-success font-semibold">+${diff}%</span>` :
+        `<span class="text-xs text-danger font-semibold">${diff}%</span>`;
+
+      return `
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2 w-28 flex-shrink-0">
+            <span class="text-xl">${c.flag}</span>
+            <span class="text-sm font-medium text-text-main">${c.name}</span>
+          </div>
+          <div class="flex-1 bg-surface rounded-full h-8 overflow-hidden">
+            <div class="${c.color} h-full rounded-full flex items-center justify-end pr-3 transition-all duration-700" style="width:${pct}%">
+              <span class="text-xs font-mono font-bold text-white">€${c.value.toLocaleString()}</span>
+            </div>
+          </div>
+          <div class="w-16 text-right">${diffText}</div>
+        </div>
+      `;
+    }).join('');
+
+    // Update title
+    const titleEl = document.getElementById('chart-title');
+    if (titleEl) titleEl.textContent = `Paga ${showAvg ? 'mesatare' : 'minimale'} — ${currentProfession.label} (EUR neto/muaj)`;
+
+    // Update table
+    renderTable(values, alVal(showAvg));
+  }
+
+  function alVal(avg: boolean): number {
+    return avg ? (currentProfession.data['AL'] || 560) : 220;
+  }
+
+  function renderTable(values: any[], alBase: number) {
+    const tbody = document.getElementById('comparison-tbody');
+    if (!tbody) return;
+
+    const sorted = [...values].sort((a, b) => a.value - b.value);
+    tbody.innerHTML = sorted.map((c, i) => {
+      const diff = c.value - alBase;
+      const diffPct = Math.round(((c.value - alBase) / alBase) * 100);
+      const isAl = c.code === 'AL';
+      return `
+        <tr class="border-b border-border last:border-0 hover:bg-surface/50 transition-colors ${isAl ? 'bg-primary-light/30' : ''}">
+          <td class="px-5 py-3.5">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">${c.flag}</span>
+              <span class="font-medium text-text-main">${c.name}</span>
+              ${isAl ? '<span class="text-xs text-primary font-semibold bg-primary-light px-1.5 py-0.5 rounded">Baza</span>' : ''}
+            </div>
+          </td>
+          <td class="px-5 py-3.5 text-right font-mono font-bold text-text-main">€${c.value.toLocaleString()}/muaj</td>
+          <td class="px-5 py-3.5 text-right font-mono text-text-muted">€${c.min.toLocaleString()}/muaj</td>
+          <td class="px-5 py-3.5 text-right">
+            ${isAl ? '<span class="text-text-muted">—</span>' :
+              `<span class="font-mono font-semibold ${diff > 0 ? 'text-success' : 'text-danger'}">
+                ${diff > 0 ? '+' : ''}€${diff.toLocaleString()} (${diff > 0 ? '+' : ''}${diffPct}%)
+              </span>`
+            }
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Profession buttons
+  document.querySelectorAll('.profession-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const profId = target.dataset.profession;
+      currentProfession = professions.find(p => p.id === profId) || professions[0];
+
+      document.querySelectorAll('.profession-btn').forEach(b => {
+        b.classList.remove('active-profession', 'bg-primary', 'text-white', 'border-primary');
+        b.classList.add('text-text-muted', 'border-border', 'bg-surface');
+      });
+      target.classList.add('active-profession', 'bg-primary', 'text-white', 'border-primary');
+      target.classList.remove('text-text-muted', 'border-border', 'bg-surface');
+
+      renderBars();
+    });
+  });
+
+  document.getElementById('show-avg')?.addEventListener('click', () => {
+    showAvg = true;
+    document.getElementById('show-avg')?.classList.add('bg-primary', 'text-white', 'border-primary');
+    document.getElementById('show-avg')?.classList.remove('text-text-muted', 'border-border', 'bg-surface');
+    document.getElementById('show-min')?.classList.remove('bg-primary', 'text-white', 'border-primary');
+    document.getElementById('show-min')?.classList.add('text-text-muted', 'border-border', 'bg-surface');
+    renderBars();
+  });
+
+  document.getElementById('show-min')?.addEventListener('click', () => {
+    showAvg = false;
+    document.getElementById('show-min')?.classList.add('bg-primary', 'text-white', 'border-primary');
+    document.getElementById('show-min')?.classList.remove('text-text-muted', 'border-border', 'bg-surface');
+    document.getElementById('show-avg')?.classList.remove('bg-primary', 'text-white', 'border-primary');
+    document.getElementById('show-avg')?.classList.add('text-text-muted', 'border-border', 'bg-surface');
+    renderBars();
+  });
+
+  renderBars();
+</script>

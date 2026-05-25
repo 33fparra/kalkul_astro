@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout
+  title="kalkul.al — Calculadora de Salario e Hipoteca en Albania 2025"
+  description="Calcula tu salario neto e hipoteca en Albania. Compara bancos albaneses. Herramientas financieras gratuitas."
+>
+  <Header />
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
+    <div class="text-6xl mb-6">🇪🇸</div>
+    <h1 class="text-4xl font-bold text-text-main mb-4">Herramientas Financieras para Albania</h1>
+    <p class="text-lg text-text-muted mb-8 max-w-lg mx-auto">
+      Calcula tu salario neto, cuota hipotecaria y compara los bancos albaneses. Gratis y sin registro.
+    </p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="/paga" class="bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-3 rounded-xl transition-all">Calcular Salario Neto</a>
+      <a href="/hipoteka" class="bg-white border border-border hover:bg-surface text-text-main font-semibold px-6 py-3 rounded-xl transition-all">Calcular Hipoteca</a>
+      <a href="/krahasim" class="bg-white border border-border hover:bg-surface text-text-main font-semibold px-6 py-3 rounded-xl transition-all">Comparación Internacional</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.output/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+.env*.local
+
+# Astro
+.astro/
+
+# Cloudflare
+.wrangler/
+.dev.vars
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+
+# AI / Cursor / Copilot
+.cursor/
+.cursorignore
+.cursorules
+.github/copilot-instructions.md
+.aider*
+.claude/
+CLAUDE.md
+
+# Windsurf
+.windsurf/
+
+# Continue
+.continue/

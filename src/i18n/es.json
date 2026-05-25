@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "paga": "Salario",
+    "hipoteka": "Hipoteca",
+    "bankat": "Bancos",
+    "krahasim": "Comparar",
+    "blog": "Blog"
+  },
+  "home": {
+    "hero_title": "Calcula tu salario e hipoteca en Albania",
+    "hero_subtitle": "Las herramientas financieras más simples para albaneses",
+    "cta_paga": "Calcular Salario",
+    "cta_hipoteka": "Calcular Hipoteca"
+  },
+  "paga": {
+    "title": "Calculadora de Salario Neto",
+    "input_bruto": "Salario bruto mensual (ALL)",
+    "tipo_privat": "Empleado privado",
+    "tipo_publik": "Empleado público",
+    "tipo_vete": "Autónomo",
+    "btn_calcular": "Calcular",
+    "result_neto": "Salario neto",
+    "inequality_title": "Por qué la media miente"
+  },
+  "hipoteca": {
+    "title": "Calculadora de Hipoteca",
+    "input_vlera": "Valor de la propiedad (EUR)",
+    "input_paradhenie": "Entrada (%)",
+    "input_afati": "Plazo (años)",
+    "btn_calcular": "Calcular",
+    "result_kest": "Cuota mensual"
+  },
+  "disclaimer": "Los datos son indicativos. Consulta con tu banco."
+}

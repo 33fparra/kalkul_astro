@@ -1,0 +1,204 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const posts = [
+  {
+    slug: 'profesionet-me-te-paguara-shqiperi-2025',
+    title: 'Profesionet më të paguara në Shqipëri 2025',
+    category: 'Paga & Tatim',
+    date: '15 Maj 2025',
+    readTime: '5 min',
+    excerpt: 'IT, Mjekësi apo Drejtësi? Zbuloni cilat profesione paguajnë më shumë dhe sa është paga reale neto pas tatimeve.',
+    emoji: '💼',
+    featured: true,
+  },
+  {
+    slug: 'si-te-llogarisesh-pagen-neto',
+    title: 'Si të llogarisësh pagën neto hap pas hapi',
+    category: 'Paga & Tatim',
+    date: '8 Maj 2025',
+    readTime: '7 min',
+    excerpt: 'Udhëzues i plotë për të kuptuar ISSH, sigurimet shëndetësore dhe tatimin mbi të ardhurat në Shqipëri.',
+    emoji: '📊',
+    featured: false,
+  },
+  {
+    slug: 'cfare-banke-te-zgjedhesh-hipoteke-2025',
+    title: 'Çfarë bankë të zgjedhësh për hipotekë në 2025',
+    category: 'Hipoteka & Prona',
+    date: '1 Maj 2025',
+    readTime: '8 min',
+    excerpt: 'Krahasim i detajuar i kushteve të hipotekës nga bankat kryesore shqiptare — OTP, Raiffeisen, Intesa dhe Credins.',
+    emoji: '🏠',
+    featured: false,
+  },
+  {
+    slug: 'sa-duhet-te-fitosh-per-shtepie-tirane',
+    title: 'Sa duhet të fitosh për të blerë shtëpi në Tiranë',
+    category: 'Hipoteka & Prona',
+    date: '22 Prill 2025',
+    readTime: '6 min',
+    excerpt: 'Analiza e çmimeve të pronës në Tiranë dhe se çfarë të ardhurash nevojiten për të marrë kredi hipotekare.',
+    emoji: '🏙️',
+    featured: false,
+  },
+  {
+    slug: 'it-apo-mjekesi-cfare-paguan-me-shume',
+    title: 'IT apo Mjekësi — çfarë paguan më shumë në Shqipëri',
+    category: 'Paga & Tatim',
+    date: '15 Prill 2025',
+    readTime: '5 min',
+    excerpt: 'Krahasim i pagave reale neto midis zhvilluesve të softuerëve dhe mjekëve në Shqipëri — rezultati mund t\'ju surprizojë.',
+    emoji: '⚕️',
+    featured: false,
+  },
+  {
+    slug: 'puna-remote-shqiperi-tendencat-2025',
+    title: 'Puna remote në Shqipëri — tendencat e 2025',
+    category: 'Tregu i Punës',
+    date: '8 Prill 2025',
+    readTime: '6 min',
+    excerpt: 'Si po ndryshon tregu i punës në Shqipëri me rritjen e punës remote dhe cilat janë mundësitë më të mira.',
+    emoji: '🖥️',
+    featured: false,
+  },
+];
+
+const categories = ['Të gjitha', 'Paga & Tatim', 'Hipoteka & Prona', 'Tregu i Punës', 'Krahasime'];
+---
+
+<Layout
+  title="Blog — Financat Personale në Shqipëri | kalkul.al"
+  description="Artikuj praktikë për pagat, hipotekat, tatimin dhe tregun e punës në Shqipëri. Informacion falas dhe i besuar."
+>
+  <Header />
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-text-muted mb-2">
+        <a href="/" class="hover:text-primary transition-colors">Kreu</a>
+        <span>›</span>
+        <span class="text-text-main font-medium">Blog</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-text-main">Blog financiar</h1>
+      <p class="text-text-muted mt-2">Artikuj praktikë për pagat, hipotekat dhe tregun e punës shqiptar</p>
+    </div>
+
+    <!-- Category filter -->
+    <div class="flex flex-wrap gap-2 mb-8">
+      {categories.map((cat, i) => (
+        <button
+          data-cat={cat}
+          class={`cat-filter px-4 py-2 text-sm font-medium rounded-xl border transition-all ${i === 0 ? 'bg-primary text-white border-primary' : 'text-text-muted border-border bg-surface hover:border-primary/50 hover:text-primary'}`}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Featured post -->
+    {posts.filter(p => p.featured).map(post => (
+      <a
+        href={`/blog/${post.slug}`}
+        class="group block bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all overflow-hidden mb-6"
+        data-category={post.category}
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="h-48 md:h-auto bg-gradient-to-br from-primary-light via-blue-50 to-surface flex items-center justify-center text-7xl">
+            {post.emoji}
+          </div>
+          <div class="p-6 md:p-8 flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs text-primary font-semibold bg-primary-light px-2.5 py-1 rounded-full">{post.category}</span>
+              <span class="text-xs text-text-muted">{post.date} · {post.readTime} lexim</span>
+              <span class="text-xs font-semibold bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">E zgjedhur</span>
+            </div>
+            <h2 class="text-xl font-bold text-text-main mb-3 group-hover:text-primary transition-colors">{post.title}</h2>
+            <p class="text-text-muted text-sm leading-relaxed mb-4">{post.excerpt}</p>
+            <span class="text-primary font-semibold text-sm inline-flex items-center gap-1">
+              Lexo artikullin
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+    ))}
+
+    <!-- Grid posts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="posts-grid">
+      {posts.filter(p => !p.featured).map(post => (
+        <a
+          href={`/blog/${post.slug}`}
+          class="group blog-card bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all overflow-hidden"
+          data-category={post.category}
+        >
+          <div class="h-36 bg-gradient-to-br from-primary-light to-surface flex items-center justify-center text-5xl">
+            {post.emoji}
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="text-xs text-primary font-semibold bg-primary-light px-2 py-0.5 rounded-full">{post.category}</span>
+              <span class="text-xs text-text-muted">{post.readTime}</span>
+            </div>
+            <h3 class="font-bold text-text-main mb-2 group-hover:text-primary transition-colors leading-snug">{post.title}</h3>
+            <p class="text-sm text-text-muted line-clamp-2 mb-3">{post.excerpt}</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-text-muted">{post.date}</span>
+              <span class="text-primary text-xs font-semibold group-hover:underline">Lexo →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Newsletter CTA -->
+    <div class="mt-12 bg-gradient-to-r from-primary to-blue-600 rounded-2xl p-6 sm:p-8 text-white">
+      <div class="max-w-xl">
+        <h2 class="text-xl font-bold mb-2">Mbahu i informuar</h2>
+        <p class="text-blue-100 text-sm mb-5">Artikuj të rinj rreth pagave, hipotekave dhe mundësive financiare — direkt në emailin tënd.</p>
+        <div class="flex gap-3">
+          <input
+            type="email"
+            placeholder="emaili@juaj.al"
+            class="flex-1 px-4 py-3 rounded-xl text-text-main text-sm focus:outline-none focus:ring-2 focus:ring-white/50 bg-white/95"
+          />
+          <button class="bg-white text-primary hover:bg-blue-50 font-semibold px-5 py-3 rounded-xl transition-colors text-sm flex-shrink-0">
+            Abonohu
+          </button>
+        </div>
+        <p class="text-xs text-blue-200 mt-2">Pa spam. Çabonohuni kurdo.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  document.querySelectorAll('.cat-filter').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const cat = target.dataset.cat;
+
+      document.querySelectorAll('.cat-filter').forEach(b => {
+        b.classList.remove('bg-primary', 'text-white', 'border-primary');
+        b.classList.add('text-text-muted', 'border-border', 'bg-surface');
+      });
+      target.classList.add('bg-primary', 'text-white', 'border-primary');
+      target.classList.remove('text-text-muted', 'border-border', 'bg-surface');
+
+      document.querySelectorAll('.blog-card').forEach(card => {
+        const el = card as HTMLElement;
+        if (cat === 'Të gjitha' || el.dataset.category === cat) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

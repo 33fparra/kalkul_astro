@@ -1,0 +1,198 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+
+const posts = [
+  {
+    slug: 'top-paying-jobs-albania-2025',
+    title: 'Top-Paying Jobs in Albania 2025',
+    category: 'Salary & Tax',
+    date: 'May 15, 2025',
+    readTime: '5 min',
+    excerpt: 'IT, Medicine or Law? Discover which professions pay the most and what the actual net salary looks like after taxes.',
+    emoji: '💼',
+    featured: true,
+  },
+  {
+    slug: 'how-to-calculate-net-salary-albania',
+    title: 'How to Calculate Your Net Salary in Albania — Step by Step',
+    category: 'Salary & Tax',
+    date: 'May 8, 2025',
+    readTime: '7 min',
+    excerpt: 'A complete guide to understanding social security (ISSH), health insurance and progressive income tax in Albania.',
+    emoji: '📊',
+    featured: false,
+  },
+  {
+    slug: 'best-bank-mortgage-albania-2025',
+    title: 'Which Bank Should You Choose for a Mortgage in 2025?',
+    category: 'Mortgage & Property',
+    date: 'May 1, 2025',
+    readTime: '8 min',
+    excerpt: 'Detailed comparison of mortgage conditions from Albania\'s major banks — OTP, Raiffeisen, Intesa and Credins.',
+    emoji: '🏠',
+    featured: false,
+  },
+  {
+    slug: 'how-much-to-buy-apartment-tirana',
+    title: 'How Much Do You Need to Earn to Buy a Flat in Tirana?',
+    category: 'Mortgage & Property',
+    date: 'April 22, 2025',
+    readTime: '6 min',
+    excerpt: 'Analysis of property prices in Tirana and what income is needed to qualify for a mortgage.',
+    emoji: '🏙️',
+    featured: false,
+  },
+  {
+    slug: 'it-vs-medicine-salary-albania',
+    title: 'IT vs Medicine — Which Pays More in Albania?',
+    category: 'Salary & Tax',
+    date: 'April 15, 2025',
+    readTime: '5 min',
+    excerpt: 'A real-world net salary comparison between software developers and doctors in Albania — the result might surprise you.',
+    emoji: '⚕️',
+    featured: false,
+  },
+  {
+    slug: 'remote-work-albania-2025',
+    title: 'Remote Work in Albania — 2025 Trends',
+    category: 'Job Market',
+    date: 'April 8, 2025',
+    readTime: '6 min',
+    excerpt: 'How the Albanian job market is changing with the rise of remote work and where the best opportunities are.',
+    emoji: '🖥️',
+    featured: false,
+  },
+];
+
+const categories = ['All', 'Salary & Tax', 'Mortgage & Property', 'Job Market', 'Comparisons'];
+---
+
+<Layout
+  title="Blog — Personal Finance in Albania | kalkul.al"
+  description="Practical articles on salaries, mortgages, tax and the job market in Albania. Free, trusted financial information."
+>
+  <Header />
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-text-muted mb-2">
+        <a href="/en/" class="hover:text-primary transition-colors">Home</a>
+        <span>›</span>
+        <span class="text-text-main font-medium">Blog</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-text-main">Financial Blog</h1>
+      <p class="text-text-muted mt-2">Practical articles on salaries, mortgages and the Albanian job market</p>
+    </div>
+
+    <!-- Category filter -->
+    <div class="flex flex-wrap gap-2 mb-8">
+      {categories.map((cat, i) => (
+        <button
+          data-cat={cat}
+          class={`cat-filter px-4 py-2 text-sm font-medium rounded-xl border transition-all ${i === 0 ? 'bg-primary text-white border-primary' : 'text-text-muted border-border bg-surface hover:border-primary/50 hover:text-primary'}`}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Featured post -->
+    {posts.filter(p => p.featured).map(post => (
+      <a
+        href={`/en/blog/${post.slug}`}
+        class="group block bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all overflow-hidden mb-6"
+        data-category={post.category}
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="h-48 md:h-auto bg-gradient-to-br from-primary-light via-blue-50 to-surface flex items-center justify-center text-7xl">
+            {post.emoji}
+          </div>
+          <div class="p-6 md:p-8 flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs text-primary font-semibold bg-primary-light px-2.5 py-1 rounded-full">{post.category}</span>
+              <span class="text-xs text-text-muted">{post.date} · {post.readTime} read</span>
+              <span class="text-xs font-semibold bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">Featured</span>
+            </div>
+            <h2 class="text-xl font-bold text-text-main mb-3 group-hover:text-primary transition-colors">{post.title}</h2>
+            <p class="text-text-muted text-sm leading-relaxed mb-4">{post.excerpt}</p>
+            <span class="text-primary font-semibold text-sm inline-flex items-center gap-1">
+              Read article
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+    ))}
+
+    <!-- Grid posts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="posts-grid">
+      {posts.filter(p => !p.featured).map(post => (
+        <a
+          href={`/en/blog/${post.slug}`}
+          class="group blog-card bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all overflow-hidden"
+          data-category={post.category}
+        >
+          <div class="h-36 bg-gradient-to-br from-primary-light to-surface flex items-center justify-center text-5xl">
+            {post.emoji}
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="text-xs text-primary font-semibold bg-primary-light px-2 py-0.5 rounded-full">{post.category}</span>
+              <span class="text-xs text-text-muted">{post.readTime}</span>
+            </div>
+            <h3 class="font-bold text-text-main mb-2 group-hover:text-primary transition-colors leading-snug">{post.title}</h3>
+            <p class="text-sm text-text-muted line-clamp-2 mb-3">{post.excerpt}</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-text-muted">{post.date}</span>
+              <span class="text-primary text-xs font-semibold group-hover:underline">Read →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Newsletter CTA -->
+    <div class="mt-12 bg-gradient-to-r from-primary to-blue-600 rounded-2xl p-6 sm:p-8 text-white">
+      <div class="max-w-xl">
+        <h2 class="text-xl font-bold mb-2">Stay informed</h2>
+        <p class="text-blue-100 text-sm mb-5">New articles on salaries, mortgages and financial opportunities — directly to your inbox.</p>
+        <div class="flex gap-3">
+          <input
+            type="email"
+            placeholder="your@email.com"
+            class="flex-1 px-4 py-3 rounded-xl text-text-main text-sm focus:outline-none focus:ring-2 focus:ring-white/50 bg-white/95"
+          />
+          <button class="bg-white text-primary hover:bg-blue-50 font-semibold px-5 py-3 rounded-xl transition-colors text-sm flex-shrink-0">
+            Subscribe
+          </button>
+        </div>
+        <p class="text-xs text-blue-200 mt-2">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  document.querySelectorAll('.cat-filter').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const cat = target.dataset.cat;
+      document.querySelectorAll('.cat-filter').forEach(b => {
+        b.classList.remove('bg-primary', 'text-white', 'border-primary');
+        b.classList.add('text-text-muted', 'border-border', 'bg-surface');
+      });
+      target.classList.add('bg-primary', 'text-white', 'border-primary');
+      target.classList.remove('text-text-muted', 'border-border', 'bg-surface');
+      document.querySelectorAll('.blog-card').forEach(card => {
+        const el = card as HTMLElement;
+        el.style.display = (cat === 'All' || el.dataset.category === cat) ? '' : 'none';
+      });
+    });
+  });
+</script>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kalkul.al/sitemap.xml

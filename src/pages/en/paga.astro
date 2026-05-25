@@ -1,0 +1,390 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout
+  title="Net Salary Calculator Albania 2025 | kalkul.al"
+  description="Calculate your exact net salary in Albania. Deduct social security (ISSH 9.5%), health insurance (1.7%) and income tax. Free, instant."
+>
+  <Header />
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-text-muted mb-2">
+        <a href="/en/" class="hover:text-primary transition-colors">Home</a>
+        <span>›</span>
+        <span class="text-text-main font-medium">Net Salary</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-text-main">Net Salary Calculator</h1>
+      <p class="text-text-muted mt-2">Find out exactly how much you take home — after every legal deduction</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+      <!-- Calculator Panel -->
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-border shadow-card p-6">
+          <h2 class="text-base font-semibold text-text-main mb-5">Your details</h2>
+
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-text-main mb-2">Gross monthly salary</label>
+            <div class="relative">
+              <input
+                id="salary-input"
+                type="number"
+                placeholder="80000"
+                min="0"
+                class="w-full pl-4 pr-14 py-3.5 text-lg font-mono font-semibold border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all bg-surface"
+              />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-text-muted">ALL</span>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-text-main mb-2">Employment type</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-type="private" class="type-btn active-type py-2.5 text-sm font-medium rounded-xl border transition-all">Private</button>
+              <button data-type="public" class="type-btn py-2.5 text-sm font-medium rounded-xl border transition-all">Public</button>
+              <button data-type="self" class="type-btn py-2.5 text-sm font-medium rounded-xl border transition-all">Self-emp.</button>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-text-main mb-2">
+              Monthly bonus <span class="text-text-muted font-normal">(optional)</span>
+            </label>
+            <div class="relative">
+              <input
+                id="bonus-input"
+                type="number"
+                placeholder="0"
+                min="0"
+                class="w-full pl-4 pr-14 py-3 text-base font-mono border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+              />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-text-muted">ALL</span>
+            </div>
+          </div>
+
+          <button
+            id="calc-btn"
+            class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3.5 rounded-xl transition-all shadow-sm hover:shadow-md active:scale-95"
+          >
+            Calculate Salary
+          </button>
+        </div>
+
+        <div class="bg-surface rounded-xl border border-border p-4 text-sm">
+          <div class="font-medium text-text-main mb-2">Quick reference</div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-text-muted">
+              <span>Minimum wage</span>
+              <span class="font-mono font-medium text-text-main">40,000 ALL</span>
+            </div>
+            <div class="flex justify-between text-text-muted">
+              <span>Average wage (2025)</span>
+              <span class="font-mono font-medium text-text-main">86,984 ALL</span>
+            </div>
+            <div class="flex justify-between text-text-muted">
+              <span>1 EUR ≈</span>
+              <span class="font-mono font-medium text-text-main">102.5 ALL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="lg:col-span-3 space-y-5">
+
+        <div id="result-panel" class="bg-white rounded-2xl border border-border shadow-card overflow-hidden hidden">
+          <div class="bg-gradient-to-br from-success-light to-white p-6 border-b border-border">
+            <div class="text-sm font-medium text-success mb-1">Monthly net salary</div>
+            <div class="flex items-baseline gap-3">
+              <div id="result-neto-all" class="text-4xl font-bold font-mono text-text-main"></div>
+              <div class="text-xl text-text-muted font-mono">ALL</div>
+            </div>
+            <div id="result-neto-eur" class="text-lg text-text-muted font-mono mt-1"></div>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-sm font-semibold text-text-muted uppercase tracking-wider mb-4">Calculation breakdown</h3>
+            <div class="space-y-3">
+
+              <div class="flex items-center justify-between py-2.5 border-b border-border/60">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+                  <span class="text-sm text-text-main">Gross salary</span>
+                </div>
+                <span id="res-bruto" class="font-mono font-semibold text-text-main"></span>
+              </div>
+
+              <div class="flex items-center justify-between py-2.5 border-b border-border/60">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-danger"></div>
+                  <span class="text-sm text-text-muted">Social security / ISSH (9.5%)</span>
+                </div>
+                <span id="res-issh" class="font-mono text-danger"></span>
+              </div>
+
+              <div class="flex items-center justify-between py-2.5 border-b border-border/60">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-danger/60"></div>
+                  <span class="text-sm text-text-muted">Health insurance (1.7%)</span>
+                </div>
+                <span id="res-sigurime" class="font-mono text-danger/80"></span>
+              </div>
+
+              <div class="flex items-center justify-between py-2.5 border-b border-border/60">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                  <span class="text-sm text-text-muted">Income tax (progressive)</span>
+                </div>
+                <span id="res-tatim" class="font-mono text-amber-600"></span>
+              </div>
+
+              <div class="flex items-center justify-between py-3 bg-success-light rounded-xl px-3 mt-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-success"></div>
+                  <span class="text-sm font-bold text-success">Net salary</span>
+                </div>
+                <span id="res-neto" class="font-mono font-bold text-success text-lg"></span>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <div class="flex text-xs text-text-muted justify-between mb-1.5">
+                <span>Total deductions</span>
+                <span id="res-percent-kept">— kept</span>
+              </div>
+              <div class="h-3 bg-danger/20 rounded-full overflow-hidden flex">
+                <div id="bar-neto" class="bg-success h-full rounded-full transition-all duration-700"></div>
+              </div>
+              <div class="flex justify-between text-xs mt-1">
+                <span class="text-success font-medium">Net</span>
+                <span class="text-danger">Deductions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="empty-state" class="bg-white rounded-2xl border border-border shadow-card p-10 text-center">
+          <div class="text-5xl mb-4">💵</div>
+          <h3 class="text-lg font-semibold text-text-main mb-2">Enter your gross salary</h3>
+          <p class="text-sm text-text-muted">Results will appear here instantly after calculation</p>
+        </div>
+
+        <div id="position-panel" class="bg-white rounded-2xl border border-border shadow-card p-6 hidden">
+          <h3 class="text-sm font-semibold text-text-muted uppercase tracking-wider mb-4">Your salary vs Albania</h3>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs text-text-muted mb-1.5">
+                <span>Minimum wage (40,000 ALL)</span>
+              </div>
+              <div class="h-2 bg-border rounded-full">
+                <div class="h-full bg-danger rounded-full" style="width:100%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-text-muted mb-1.5">
+                <span>Your salary vs national average</span>
+              </div>
+              <div class="relative h-6 bg-surface rounded-xl overflow-hidden border border-border">
+                <div id="avg-bar-fill" class="h-full bg-primary rounded-xl transition-all duration-700"></div>
+                <div class="absolute inset-0 flex items-center justify-between px-3">
+                  <span class="text-xs text-white font-medium z-10 relative" id="avg-bar-label"></span>
+                  <span class="text-xs text-text-muted">86,984 ALL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="position-message" class="mt-4 text-sm text-text-muted bg-surface rounded-xl p-3 border border-border"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inequality section -->
+    <div class="mt-14 border-t border-border pt-12">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full mb-4">
+          📊 Statistical context
+        </div>
+        <h2 class="text-2xl font-bold text-text-main mb-3">Why the average lies</h2>
+        <p class="text-text-muted leading-relaxed mb-6">
+          The average Albanian salary (€850/month) doesn't reflect most people's reality. If 9 people earn €300 and 1 person earns €6,300 — the average is €900, yet nobody earns €900. <strong class="text-text-main">The median (~€420) tells the truth.</strong>
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-border shadow-card p-6 sm:p-8">
+        <h3 class="text-base font-semibold text-text-main mb-6">Salary distribution in Albania (% of workers)</h3>
+        <div class="space-y-2.5" id="distribution-chart"></div>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-surface rounded-xl p-4 border border-border">
+            <div class="text-2xl font-bold font-mono text-primary mb-1">29.4</div>
+            <div class="text-sm font-medium text-text-main">Gini Coefficient</div>
+            <div class="text-xs text-text-muted">World Bank (2020)</div>
+          </div>
+          <div class="bg-surface rounded-xl p-4 border border-border">
+            <div class="text-2xl font-bold font-mono text-success mb-1">~€420</div>
+            <div class="text-sm font-medium text-text-main">Median salary</div>
+            <div class="text-xs text-text-muted">Most Albanians earn this</div>
+          </div>
+          <div class="bg-surface rounded-xl p-4 border border-border">
+            <div class="text-2xl font-bold font-mono text-amber-500 mb-1">22%</div>
+            <div class="text-sm font-medium text-text-main">Below poverty line</div>
+            <div class="text-xs text-text-muted">Population (INSTAT)</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-border">
+          <h4 class="text-sm font-semibold text-text-muted uppercase tracking-wider mb-4">Gini comparison (inequality index)</h4>
+          <div class="space-y-2">
+            {[
+              { country: '🇦🇱 Albania', gini: 29.4, max: 55 },
+              { country: '🇪🇺 EU Average', gini: 29.3, max: 55 },
+              { country: '🇮🇹 Italy', gini: 32.5, max: 55 },
+              { country: '🇬🇷 Greece', gini: 34.4, max: 55 },
+              { country: '🇺🇸 USA', gini: 39.8, max: 55 },
+              { country: '🇧🇷 Brazil', gini: 53.4, max: 55 },
+            ].map(item => (
+              <div class="flex items-center gap-3 text-sm">
+                <span class="w-36 text-text-muted">{item.country}</span>
+                <div class="flex-1 bg-surface rounded-full h-5 overflow-hidden">
+                  <div
+                    class="bg-gradient-to-r from-success to-danger h-full rounded-full flex items-center justify-end pr-2"
+                    style={`width: ${(item.gini / item.max) * 100}%`}
+                  >
+                    <span class="text-xs text-white font-mono font-bold">{item.gini}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="text-xs text-text-muted mt-3">* Gini 0 = perfect equality, Gini 100 = total inequality. Source: World Bank.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .type-btn { @apply text-text-muted border-border bg-surface; }
+  .type-btn:hover { @apply border-primary/50 text-primary bg-primary-light; }
+  .active-type { @apply bg-primary text-white border-primary; }
+</style>
+
+<script>
+  const EUR_RATE = 102.5;
+
+  function formatALL(n: number): string {
+    return Math.round(n).toLocaleString('en-GB') + ' ALL';
+  }
+
+  function calcNet(gross: number): { bruto: number; issh: number; sigurime: number; tatim: number; neto: number } {
+    const issh = gross * 0.095;
+    const sigurime = gross * 0.017;
+    const base = gross - issh - sigurime;
+    let tatim = 0;
+    if (base <= 50000) tatim = 0;
+    else if (base <= 60000) tatim = (base - 50000) * 0.13;
+    else tatim = (10000 * 0.13) + ((base - 60000) * 0.23);
+    return { bruto: gross, issh, sigurime, tatim, neto: gross - issh - sigurime - tatim };
+  }
+
+  function setText(id: string, val: string) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+  function setStyle(id: string, prop: string, val: string) {
+    const el = document.getElementById(id) as HTMLElement;
+    if (el) el.style[prop as any] = val;
+  }
+  function showEl(id: string) { document.getElementById(id)?.classList.remove('hidden'); }
+  function hideEl(id: string) { document.getElementById(id)?.classList.add('hidden'); }
+
+  function calculate() {
+    const raw = (document.getElementById('salary-input') as HTMLInputElement).value;
+    const bonus = parseFloat((document.getElementById('bonus-input') as HTMLInputElement).value) || 0;
+    const bruto = parseFloat(raw) + bonus;
+    if (!raw || isNaN(bruto) || bruto <= 0) return;
+
+    const r = calcNet(bruto);
+    const netoEur = (r.neto / EUR_RATE).toFixed(2);
+    const keptPct = Math.round((r.neto / r.bruto) * 100);
+
+    setText('result-neto-all', Math.round(r.neto).toLocaleString('en-GB'));
+    setText('result-neto-eur', `≈ €${netoEur}`);
+    setText('res-bruto', formatALL(r.bruto));
+    setText('res-issh', `−${formatALL(r.issh)}`);
+    setText('res-sigurime', `−${formatALL(r.sigurime)}`);
+    setText('res-tatim', `−${formatALL(r.tatim)}`);
+    setText('res-neto', formatALL(r.neto));
+    setText('res-percent-kept', `${keptPct}% kept`);
+    setStyle('bar-neto', 'width', `${keptPct}%`);
+
+    hideEl('empty-state');
+    showEl('result-panel');
+
+    const AVG = 86984;
+    const pct = Math.min((r.bruto / AVG) * 100, 200);
+    setStyle('avg-bar-fill', 'width', `${Math.min(pct, 100)}%`);
+    setText('avg-bar-label', formatALL(r.bruto));
+
+    let msg = '';
+    if (r.bruto < 40000) msg = 'Your salary is below the legal minimum wage (40,000 ALL).';
+    else if (r.bruto < AVG) msg = `Your salary is ${Math.round(((AVG - r.bruto) / AVG) * 100)}% below the national average.`;
+    else if (r.bruto < AVG * 2) msg = `Your salary is ${Math.round(((r.bruto - AVG) / AVG) * 100)}% above the national average. Well done!`;
+    else msg = 'Your salary is well above the national average. You are in the top 10%.';
+    setText('position-message', msg);
+    showEl('position-panel');
+  }
+
+  document.querySelectorAll('.type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active-type', 'bg-primary', 'text-white', 'border-primary'));
+      btn.classList.add('active-type', 'bg-primary', 'text-white', 'border-primary');
+      calculate();
+    });
+  });
+
+  document.getElementById('calc-btn')?.addEventListener('click', calculate);
+  document.getElementById('salary-input')?.addEventListener('input', calculate);
+  document.getElementById('salary-input')?.addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key === 'Enter') calculate();
+  });
+
+  const deciles = [
+    { label: 'D1: €100–200', pct: 8 },
+    { label: 'D2: €200–280', pct: 13 },
+    { label: 'D3: €280–340', pct: 14 },
+    { label: 'D4: €340–400', pct: 13 },
+    { label: 'D5: €400–480', pct: 12 },
+    { label: 'D6: €480–580', pct: 11 },
+    { label: 'D7: €580–700', pct: 10 },
+    { label: 'D8: €700–900', pct: 8 },
+    { label: 'D9: €900–1400', pct: 6 },
+    { label: 'D10: €1400+', pct: 5 },
+  ];
+  const chart = document.getElementById('distribution-chart');
+  const maxPct = Math.max(...deciles.map(d => d.pct));
+  if (chart) {
+    chart.innerHTML = deciles.map((d, i) => {
+      const barWidth = (d.pct / maxPct) * 100;
+      const isMedian = i <= 4;
+      return `
+        <div class="flex items-center gap-3 text-sm">
+          <span class="w-32 text-text-muted text-xs flex-shrink-0">${d.label}</span>
+          <div class="flex-1 bg-surface rounded-full h-6 overflow-hidden">
+            <div class="${isMedian ? 'bg-primary' : 'bg-primary/40'} h-full rounded-full flex items-center justify-end pr-2" style="width:${barWidth}%">
+              <span class="text-xs text-white font-bold">${d.pct}%</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+</script>

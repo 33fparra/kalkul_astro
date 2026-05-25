@@ -1,0 +1,351 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const banks = [
+  { id: 'otp', name: 'OTP Bank', rate: 2.90, rate_all: 3.25, afati: 30, paradhenie: 20, badge: 'Norma më e ulët' },
+  { id: 'intesa', name: 'Intesa Sanpaolo', rate: 3.00, rate_all: 3.60, afati: 30, paradhenie: 20, badge: null },
+  { id: 'raiffeisen', name: 'Raiffeisen', rate: 3.50, rate_all: 4.00, afati: 20, paradhenie: 25, badge: null },
+  { id: 'credins', name: 'Credins', rate: 4.00, rate_all: 4.50, afati: 25, paradhenie: 20, badge: null },
+];
+---
+
+<Layout
+  title="Llogaritësi i Hipotekës — Bankat Shqiptare 2025 | kalkul.al"
+  description="Llogarit këstin mujor të hipotekës tënde. Krahaso OTP, Raiffeisen, Intesa dhe Credins. Falas dhe i menjëhershëm."
+>
+  <Header />
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-text-muted mb-2">
+        <a href="/" class="hover:text-primary transition-colors">Kreu</a>
+        <span>›</span>
+        <span class="text-text-main font-medium">Hipoteka</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-text-main">Llogaritësi i Hipotekës</h1>
+      <p class="text-text-muted mt-2">Llogarit këstin tënd dhe krahaso automatikisht të gjitha bankat</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+      <!-- Input Panel -->
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-border shadow-card p-6">
+          <h2 class="text-base font-semibold text-text-main mb-5">Detajet e pronës</h2>
+
+          <!-- Currency toggle -->
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-text-main mb-2">Monedha</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-eur" class="currency-btn active-currency py-2.5 text-sm font-medium rounded-xl border transition-all">€ EUR</button>
+              <button id="btn-all" class="currency-btn py-2.5 text-sm font-medium rounded-xl border transition-all">ALL</button>
+            </div>
+          </div>
+
+          <!-- Property value -->
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-text-main mb-2">Vlera e pronës</label>
+            <div class="relative">
+              <input
+                id="property-value"
+                type="number"
+                placeholder="80000"
+                class="w-full pl-4 pr-14 py-3.5 text-lg font-mono font-semibold border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all bg-surface"
+              />
+              <span id="currency-label" class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-text-muted">EUR</span>
+            </div>
+          </div>
+
+          <!-- Down payment -->
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-text-main mb-2">
+              Paradhënie — <span id="down-pct-label" class="text-primary font-semibold">20%</span>
+            </label>
+            <div class="flex gap-3 items-center">
+              <input
+                id="down-payment-pct"
+                type="range"
+                min="10"
+                max="90"
+                value="20"
+                class="flex-1 accent-primary"
+              />
+              <div class="relative w-20">
+                <input
+                  id="down-payment-input"
+                  type="number"
+                  value="20"
+                  min="10"
+                  max="90"
+                  class="w-full pl-2 pr-6 py-1.5 text-sm font-mono border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30"
+                />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-text-muted">%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Term in years -->
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-text-main mb-2">
+              Afati — <span id="term-label" class="text-primary font-semibold">20 vjet</span>
+            </label>
+            <input
+              id="term-years"
+              type="range"
+              min="5"
+              max="30"
+              value="20"
+              step="5"
+              class="w-full accent-primary"
+            />
+            <div class="flex justify-between text-xs text-text-muted mt-1">
+              <span>5 vjet</span>
+              <span>30 vjet</span>
+            </div>
+          </div>
+
+          <!-- Bank selector -->
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-text-main mb-2">Banka</label>
+            <select id="bank-select" class="w-full py-3 px-4 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary bg-white">
+              <option value="all">Të gjitha bankat (krahaso)</option>
+              {banks.map(b => (
+                <option value={b.id}>{b.name} — {b.rate}% EUR</option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            id="calc-btn"
+            class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3.5 rounded-xl transition-all shadow-sm hover:shadow-md active:scale-95"
+          >
+            Llogarit Këstin
+          </button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="lg:col-span-3 space-y-5">
+
+        <!-- Main result card -->
+        <div id="result-panel" class="bg-white rounded-2xl border border-border shadow-card overflow-hidden hidden">
+          <div class="bg-gradient-to-br from-success-light to-white p-6 border-b border-border">
+            <div class="text-sm font-medium text-success mb-1">Kësti mujor</div>
+            <div class="flex items-baseline gap-2">
+              <div id="res-monthly" class="text-4xl font-bold font-mono text-text-main"></div>
+              <div id="res-currency-display" class="text-xl text-text-muted font-mono">EUR</div>
+            </div>
+            <div id="res-loan-info" class="text-sm text-text-muted mt-2"></div>
+          </div>
+
+          <div class="p-6 grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="bg-surface rounded-xl p-4">
+              <div class="text-xs text-text-muted mb-1">Shuma financuar</div>
+              <div id="res-loan" class="font-mono font-bold text-text-main text-lg"></div>
+            </div>
+            <div class="bg-surface rounded-xl p-4">
+              <div class="text-xs text-text-muted mb-1">Total paguhet</div>
+              <div id="res-total" class="font-mono font-bold text-text-main text-lg"></div>
+            </div>
+            <div class="bg-danger-light rounded-xl p-4 sm:col-span-1 col-span-2">
+              <div class="text-xs text-text-muted mb-1">Interesa totale</div>
+              <div id="res-interest" class="font-mono font-bold text-danger text-lg"></div>
+            </div>
+          </div>
+
+          <!-- Donut-style visual -->
+          <div class="px-6 pb-6">
+            <div class="text-xs text-text-muted uppercase tracking-wider font-semibold mb-3">Shpërndarja e pagesës</div>
+            <div class="flex items-center gap-4">
+              <div class="flex-1 h-4 bg-danger/20 rounded-full overflow-hidden">
+                <div id="principal-bar" class="h-full bg-primary rounded-full transition-all duration-700"></div>
+              </div>
+              <div class="flex items-center gap-3 text-xs flex-shrink-0">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 bg-primary rounded-full inline-block"></span>Kapital</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 bg-danger/60 rounded-full inline-block"></span>Interes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="bg-white rounded-2xl border border-border shadow-card p-10 text-center">
+          <div class="text-5xl mb-4">🏠</div>
+          <h3 class="text-lg font-semibold text-text-main mb-2">Fut detajet e hipotekës</h3>
+          <p class="text-sm text-text-muted">Krahasimi i bankave do të shfaqet këtu menjëherë</p>
+        </div>
+
+        <!-- Bank comparison table -->
+        <div id="bank-comparison" class="bg-white rounded-2xl border border-border shadow-card overflow-hidden hidden">
+          <div class="px-5 py-4 border-b border-border">
+            <h3 class="font-semibold text-text-main">Krahasim i bankave shqiptare</h3>
+            <p class="text-xs text-text-muted mt-0.5">Për të njëjtat kushte, norma EUR</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="bg-surface border-b border-border text-xs text-text-muted uppercase tracking-wider">
+                  <th class="text-left px-5 py-3">Banka</th>
+                  <th class="text-right px-5 py-3">Norma</th>
+                  <th class="text-right px-5 py-3">Kësti/muaj</th>
+                  <th class="text-right px-5 py-3">Total interesa</th>
+                </tr>
+              </thead>
+              <tbody id="bank-comparison-body">
+              </tbody>
+            </table>
+          </div>
+          <div class="px-5 py-3 bg-surface border-t border-border">
+            <p class="text-xs text-text-muted">* Normat janë indikative. Kontaktoni bankën për kushte zyrtare.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .currency-btn { @apply text-text-muted border-border bg-surface; }
+  .currency-btn:hover { @apply border-primary/50 text-primary bg-primary-light; }
+  .active-currency { @apply bg-primary text-white border-primary; }
+</style>
+
+<script>
+  const banks = [
+    { id: 'otp', name: 'OTP Bank', rate: 2.90, afati: 30 },
+    { id: 'intesa', name: 'Intesa Sanpaolo', rate: 3.00, afati: 30 },
+    { id: 'raiffeisen', name: 'Raiffeisen', rate: 3.50, afati: 20 },
+    { id: 'credins', name: 'Credins', rate: 4.00, afati: 25 },
+  ];
+
+  const ALL_RATE = 102.5;
+  let currency = 'EUR';
+
+  function calcHipoteka(monto: number, rateAnnual: number, anios: number) {
+    const r = rateAnnual / 100 / 12;
+    const n = anios * 12;
+    if (r === 0) return { cuota: monto / n, total: monto, intereses: 0 };
+    const cuota = monto * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    return { cuota, total: cuota * n, intereses: (cuota * n) - monto };
+  }
+
+  function fmt(n: number): string {
+    return n.toLocaleString('sq-AL', { maximumFractionDigits: 0 });
+  }
+
+  function setText(id: string, val: string) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+  function setStyle(id: string, prop: string, val: string) {
+    const el = document.getElementById(id) as HTMLElement;
+    if (el) el.style[prop as any] = val;
+  }
+  function showEl(id: string) { document.getElementById(id)?.classList.remove('hidden'); }
+  function hideEl(id: string) { document.getElementById(id)?.classList.add('hidden'); }
+
+  function calculate() {
+    const propVal = parseFloat((document.getElementById('property-value') as HTMLInputElement).value);
+    const downPct = parseFloat((document.getElementById('down-payment-input') as HTMLInputElement).value) / 100;
+    const years = parseInt((document.getElementById('term-years') as HTMLInputElement).value);
+    const bankId = (document.getElementById('bank-select') as HTMLSelectElement).value;
+
+    if (!propVal || isNaN(propVal) || propVal <= 0) return;
+
+    const loan = propVal * (1 - downPct);
+
+    // Primary bank calculation
+    const selectedBank = banks.find(b => b.id === bankId) || banks[0];
+    const r = calcHipoteka(loan, selectedBank.rate, years);
+    const sym = currency === 'EUR' ? '€' : '';
+    const suf = currency === 'EUR' ? '' : ' ALL';
+
+    setText('res-monthly', sym + fmt(r.cuota) + suf);
+    setText('res-currency-display', currency);
+    setText('res-loan-info', `Kredi: ${sym}${fmt(loan)}${suf} · ${years} vjet · ${selectedBank.rate}%`);
+    setText('res-loan', sym + fmt(loan) + suf);
+    setText('res-total', sym + fmt(r.total) + suf);
+    setText('res-interest', sym + fmt(r.intereses) + suf);
+
+    const principalPct = Math.round((loan / r.total) * 100);
+    setStyle('principal-bar', 'width', principalPct + '%');
+
+    hideEl('empty-state');
+    showEl('result-panel');
+
+    // Bank comparison
+    const body = document.getElementById('bank-comparison-body');
+    if (body) {
+      const sorted = [...banks].sort((a, b) => {
+        const ra = calcHipoteka(loan, a.rate, Math.min(years, a.afati));
+        const rb = calcHipoteka(loan, b.rate, Math.min(years, b.afati));
+        return ra.cuota - rb.cuota;
+      });
+
+      body.innerHTML = sorted.map((bank, i) => {
+        const termUsed = Math.min(years, bank.afati);
+        const br = calcHipoteka(loan, bank.rate, termUsed);
+        const isFirst = i === 0;
+        const termNote = termUsed < years ? `<span class="text-xs text-amber-500 block">max ${bank.afati}v</span>` : '';
+        return `
+          <tr class="border-b border-border last:border-0 hover:bg-surface/60 transition-colors ${isFirst ? 'bg-success-light/30' : ''}">
+            <td class="px-5 py-4">
+              <div class="font-semibold text-text-main">${bank.name}</div>
+              ${termNote}
+              ${isFirst ? '<span class="text-xs text-success font-medium">✓ Norma më e ulët</span>' : ''}
+            </td>
+            <td class="px-5 py-4 text-right font-mono ${isFirst ? 'text-success font-bold' : 'text-text-muted'}">${bank.rate}%</td>
+            <td class="px-5 py-4 text-right font-mono font-bold ${isFirst ? 'text-success' : 'text-text-main'}">${sym}${fmt(br.cuota)}${suf}</td>
+            <td class="px-5 py-4 text-right font-mono text-danger">${sym}${fmt(br.intereses)}${suf}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+    showEl('bank-comparison');
+  }
+
+  // Currency toggle
+  document.getElementById('btn-eur')?.addEventListener('click', () => {
+    currency = 'EUR';
+    document.getElementById('btn-eur')?.classList.add('active-currency', 'bg-primary', 'text-white', 'border-primary');
+    document.getElementById('btn-all')?.classList.remove('active-currency', 'bg-primary', 'text-white', 'border-primary');
+    setText('currency-label', 'EUR');
+    calculate();
+  });
+  document.getElementById('btn-all')?.addEventListener('click', () => {
+    currency = 'ALL';
+    document.getElementById('btn-all')?.classList.add('active-currency', 'bg-primary', 'text-white', 'border-primary');
+    document.getElementById('btn-eur')?.classList.remove('active-currency', 'bg-primary', 'text-white', 'border-primary');
+    setText('currency-label', 'ALL');
+    calculate();
+  });
+
+  // Slider sync
+  const rangeSlider = document.getElementById('down-payment-pct') as HTMLInputElement;
+  const rangeInput = document.getElementById('down-payment-input') as HTMLInputElement;
+  rangeSlider?.addEventListener('input', () => {
+    rangeInput.value = rangeSlider.value;
+    setText('down-pct-label', rangeSlider.value + '%');
+    calculate();
+  });
+  rangeInput?.addEventListener('input', () => {
+    rangeSlider.value = rangeInput.value;
+    setText('down-pct-label', rangeInput.value + '%');
+    calculate();
+  });
+
+  const termSlider = document.getElementById('term-years') as HTMLInputElement;
+  termSlider?.addEventListener('input', () => {
+    setText('term-label', termSlider.value + ' vjet');
+    calculate();
+  });
+
+  document.getElementById('calc-btn')?.addEventListener('click', calculate);
+  document.getElementById('property-value')?.addEventListener('input', calculate);
+  document.getElementById('bank-select')?.addEventListener('change', calculate);
+</script>

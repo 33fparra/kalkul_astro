@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "paga": "Paga",
+    "hipoteka": "Hipoteka",
+    "bankat": "Bankat",
+    "krahasim": "Krahasim",
+    "blog": "Blog"
+  },
+  "home": {
+    "hero_title": "Llogarit pagën dhe hipotekën tënde",
+    "hero_subtitle": "Mjetet financiare më të thjeshta për shqiptarët",
+    "cta_paga": "Llogarit Pagën",
+    "cta_hipoteka": "Llogarit Hipotekën"
+  },
+  "paga": {
+    "title": "Llogaritësi i Pagës Neto",
+    "input_bruto": "Paga bruto mujore (ALL)",
+    "tipo_privat": "I punësuar privat",
+    "tipo_publik": "I punësuar publik",
+    "tipo_vete": "I vetëpunësuar",
+    "btn_calcular": "Llogarit",
+    "result_neto": "Paga neto",
+    "inequality_title": "Pse mesatarja gënjen"
+  },
+  "hipoteka": {
+    "title": "Llogaritësi i Hipotekës",
+    "input_vlera": "Vlera e pronës (EUR)",
+    "input_paradhenie": "Paradhënie (%)",
+    "input_afati": "Afati (vite)",
+    "btn_calcular": "Llogarit",
+    "result_kest": "Kësti mujor"
+  },
+  "disclaimer": "Të dhënat janë indikative. Konsultohuni me bankën tuaj."
+}

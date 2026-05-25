@@ -1,0 +1,294 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'profesionet-me-te-paguara-shqiperi-2025' } },
+    { params: { slug: 'si-te-llogarisesh-pagen-neto' } },
+    { params: { slug: 'cfare-banke-te-zgjedhesh-hipoteke-2025' } },
+    { params: { slug: 'sa-duhet-te-fitosh-per-shtepie-tirane' } },
+    { params: { slug: 'it-apo-mjekesi-cfare-paguan-me-shume' } },
+    { params: { slug: 'puna-remote-shqiperi-tendencat-2025' } },
+  ];
+}
+
+interface Post {
+  title: string;
+  category: string;
+  date: string;
+  readTime: string;
+  emoji: string;
+  meta_description: string;
+  content: string;
+}
+
+const posts: Record<string, Post> = {
+  'profesionet-me-te-paguara-shqiperi-2025': {
+    title: 'Profesionet më të paguara në Shqipëri 2025',
+    category: 'Paga & Tatim',
+    date: '15 Maj 2025',
+    readTime: '5 min',
+    emoji: '💼',
+    meta_description: 'Zbuloni profesionet me paga më të larta neto në Shqipëri — IT, Mjekësi, Drejtësi. Të dhëna reale 2025.',
+    content: `
+      <p>Tregu i punës shqiptar po ndryshon me shpejtësi. Sektori IT po rritet, mjekësia po bëhet gjithnjë e më e vlerësuar, ndërsa sektorë të tjerë mbeten prapa pagave minimale. Por cilët janë vërtet profesionet më të paguara?</p>
+      <h2>1. Zhvillim Software (IT)</h2>
+      <p>Zhvilluesit e softuerëve janë ndër të pagësuarit më mirë në Shqipëri, veçanërisht ata që punojnë për kompani ndërkombëtare remote.</p>
+      <ul>
+        <li>Junior Developer: 70,000–90,000 ALL/muaj</li>
+        <li>Mid-level Developer: 100,000–150,000 ALL/muaj</li>
+        <li>Senior Developer (remote): 200,000–400,000 ALL/muaj</li>
+      </ul>
+      <h2>2. Mjekësi dhe Shëndetësi</h2>
+      <p>Mjekët specialistë janë ndër të pagësuarit më mirë në sektorin publik. Megjithatë, shumë zgjedhin emigrimin për kushte më të mira.</p>
+      <ul>
+        <li>Mjek i përgjithshëm (publik): 80,000–100,000 ALL/muaj</li>
+        <li>Specialist (privat): 120,000–250,000 ALL/muaj</li>
+        <li>Kirurg/Specialist i lartë: 200,000–400,000 ALL/muaj</li>
+      </ul>
+      <h2>3. Financa dhe Banka</h2>
+      <p>Sektori bankar ofron pagat dhe benefite të mira, veçanërisht për pozicione të menaxhmentit.</p>
+      <ul>
+        <li>Analist Financiar: 80,000–120,000 ALL/muaj</li>
+        <li>Menaxher Dege: 100,000–180,000 ALL/muaj</li>
+        <li>Drejtues i Lartë: 200,000+ ALL/muaj</li>
+      </ul>
+      <h2>Konkluzion</h2>
+      <p>Profesionet IT dhe Mjekësia dominojnë listën. Faktori kyç është nëse punoni për kompani lokale apo ndërkombëtare — diferenca mund të jetë 3–5 herë. Llogaritni pagën tuaj neto duke përdorur <a href="/paga">llogaritësin tonë falas</a>.</p>
+    `
+  },
+  'si-te-llogarisesh-pagen-neto': {
+    title: 'Si të llogarisësh pagën neto hap pas hapi',
+    category: 'Paga & Tatim',
+    date: '8 Maj 2025',
+    readTime: '7 min',
+    emoji: '📊',
+    meta_description: 'Udhëzues i plotë për llogaritjen e pagës neto në Shqipëri — ISSH, sigurime, tatim. Me shembuj praktikë 2025.',
+    content: `
+      <p>Shumë shqiptarë nuk dinë saktësisht sa marrin neto. Punëdhënësi thotë "80,000 ALL" — por çfarë mbetet realisht në xhep? Ja formula e saktë.</p>
+      <h2>Hapi 1: ISSH — Sigurimet Shoqërore (9.5%)</h2>
+      <p>ISSH-ja mbledh <strong>9.5%</strong> nga paga bruto si kontribut pensional.</p>
+      <p>Shembull: 80,000 × 9.5% = <strong>7,600 ALL</strong></p>
+      <h2>Hapi 2: Sigurimet Shëndetësore (1.7%)</h2>
+      <p>Fondi i Sigurimit të Detyrueshëm merr <strong>1.7%</strong> nga paga bruto.</p>
+      <p>Shembull: 80,000 × 1.7% = <strong>1,360 ALL</strong></p>
+      <h2>Hapi 3: Baza tatimore</h2>
+      <p>Paga e tatueshme = Bruto − ISSH − Sigurime = 80,000 − 7,600 − 1,360 = <strong>71,040 ALL</strong></p>
+      <h2>Hapi 4: Tatimi mbi të ardhurat</h2>
+      <ul>
+        <li>Deri në 50,000 ALL: <strong>0%</strong></li>
+        <li>50,001 – 60,000 ALL: <strong>13%</strong> mbi shumën mbi 50,000</li>
+        <li>Mbi 60,000 ALL: <strong>23%</strong> mbi shumën mbi 60,000</li>
+      </ul>
+      <p>Për bazën 71,040 ALL: (10,000 × 13%) + (11,040 × 23%) = 1,300 + 2,539 = <strong>3,839 ALL</strong></p>
+      <h2>Rezultati final</h2>
+      <p>Paga neto = 80,000 − 7,600 − 1,360 − 3,839 = <strong>67,201 ALL</strong> (≈ €655/muaj)</p>
+      <p>Nuk doni të llogarisni manualisht? Përdorni <a href="/paga">llogaritësin tonë automatik</a>.</p>
+    `
+  },
+  'cfare-banke-te-zgjedhesh-hipoteke-2025': {
+    title: 'Çfarë bankë të zgjedhësh për hipotekë në 2025',
+    category: 'Hipoteka & Prona',
+    date: '1 Maj 2025',
+    readTime: '8 min',
+    emoji: '🏠',
+    meta_description: 'Krahasim i bankave shqiptare për hipotekë 2025 — OTP, Raiffeisen, Intesa, Credins. Cila ofron kushtet më të mira?',
+    content: `
+      <p>Zgjedhja e bankës së duhur për hipotekën tuaj është ndoshta vendimi financiar më i rëndësishëm i jetës. Diferenca midis 2.90% dhe 4.00% mund të thotë dhjetëra miliona lekë gjatë 20–30 viteve.</p>
+      <h2>OTP Bank — Norma më e ulët EUR (2.90%)</h2>
+      <p>OTP Bank aktualisht ofron normën më të ulët të interesit për hipotekë në EUR. Afate deri në 30 vjet, paradhënie minimale 20%.</p>
+      <h2>Intesa Sanpaolo — Bankë evropiane (3.00%)</h2>
+      <p>Si bankë italiane me prani të madhe globale, ofron kushte të mira dhe stabilitet të lartë.</p>
+      <h2>Raiffeisen — Besueshmëri austriake (3.50%)</h2>
+      <p>Raiffeisen Bank Albania është ndër bankat më të mëdha. Norma 3.50% EUR, afat max 20 vjet.</p>
+      <h2>Credins — Banka lokale (4.00%)</h2>
+      <p>Credins Bank është banka më e madhe private vendase me procedura shpesh më fleksibël.</p>
+      <h2>Si të vendosni?</h2>
+      <ol>
+        <li>Llogaritni këstin mujor me <a href="/hipoteka">llogaritësin tonë</a></li>
+        <li>Krahasoni totalin e interesave për periudhën e plotë</li>
+        <li>Merrni oferta nga të paktën 3 banka</li>
+        <li>Konsideroni normat fikse vs të ndryshueshme</li>
+      </ol>
+    `
+  },
+  'sa-duhet-te-fitosh-per-shtepie-tirane': {
+    title: 'Sa duhet të fitosh për të blerë shtëpi në Tiranë',
+    category: 'Hipoteka & Prona',
+    date: '22 Prill 2025',
+    readTime: '6 min',
+    emoji: '🏙️',
+    meta_description: 'Analiza e çmimeve të pronës në Tiranë — sa të ardhura nevojiten për hipotekë. Llogaritje reale 2025.',
+    content: `
+      <p>Çmimet e pronës në Tiranë janë rritur ndjeshëm në vitet e fundit. Por sa duhet të fitoni realisht për të marrë kredi hipotekare dhe blerë apartament?</p>
+      <h2>Çmimet aktuale (2025)</h2>
+      <ul>
+        <li>Apartament 2+1 qendër: €120,000–€200,000</li>
+        <li>Apartament 2+1 Bllok/Komuna: €80,000–€130,000</li>
+        <li>Apartament 2+1 periferi: €50,000–€80,000</li>
+      </ul>
+      <h2>Llogaritje për apartament €100,000</h2>
+      <p>Me paradhënie 20% (€20,000) dhe kredi €80,000 me normë 2.90% EUR për 25 vjet:</p>
+      <ul>
+        <li>Kësti mujor: ≈ €378/muaj</li>
+        <li>Total interesa: ≈ €33,400</li>
+      </ul>
+      <p>Bankat zakonisht kërkojnë që këstin të jetë maksimum 30–35% e pagës neto mujore. Pra duhet të keni të paktën <strong>€1,080–€1,260/muaj neto</strong>.</p>
+      <p>Provoni <a href="/hipoteka">llogaritësin e hipotekës</a> për kushtet tuaja specifike.</p>
+    `
+  },
+  'it-apo-mjekesi-cfare-paguan-me-shume': {
+    title: 'IT apo Mjekësi — çfarë paguan më shumë në Shqipëri',
+    category: 'Paga & Tatim',
+    date: '15 Prill 2025',
+    readTime: '5 min',
+    emoji: '⚕️',
+    meta_description: 'Krahasim i pagave reale neto midis zhvilluesve IT dhe mjekëve në Shqipëri 2025. Të dhëna reale.',
+    content: `
+      <p>Dy nga profesionet më prestigjioze dhe të paguara në Shqipëri janë zhvillimi i softuerëve dhe mjekësia. Por cili paguan më shumë realisht?</p>
+      <h2>Zhvillues Software (IT)</h2>
+      <ul>
+        <li>Junior (0–2 vjet): €350–€450/muaj neto</li>
+        <li>Mid-level (2–5 vjet): €600–€900/muaj neto</li>
+        <li>Senior lokale (5+ vjet): €900–€1,500/muaj neto</li>
+        <li>Senior remote (ndërkombëtare): €2,000–€4,000/muaj neto</li>
+      </ul>
+      <h2>Mjekësi</h2>
+      <ul>
+        <li>Mjek i përgjithshëm publik: €400–€600/muaj neto</li>
+        <li>Specialist publik: €600–€900/muaj neto</li>
+        <li>Specialist privat (ordinancë): €1,000–€2,500/muaj neto</li>
+      </ul>
+      <h2>Konkluzion</h2>
+      <p>Për profesionistët lokalë, të dy profesionet paguajnë ngjashëm. Por IT-ja ka avantazhin e madh të punës remote ndërkombëtare — ku diferenca bëhet drastike. Mjekësia kërkon shumë më tepër vite studimi dhe licensimi.</p>
+      <p>Llogaritni pagën tuaj neto me <a href="/paga">llogaritësin tonë</a>.</p>
+    `
+  },
+  'puna-remote-shqiperi-tendencat-2025': {
+    title: 'Puna remote në Shqipëri — tendencat e 2025',
+    category: 'Tregu i Punës',
+    date: '8 Prill 2025',
+    readTime: '6 min',
+    emoji: '🖥️',
+    meta_description: 'Tendencat e punës remote në Shqipëri 2025 — sektorët, pagat dhe mundësitë. Analiza e tregut.',
+    content: `
+      <p>Puna remote ka ndryshuar rrënjësisht tregun e punës shqiptar. Shumë shqiptarë tashmë fitojnë pagë europiane duke jetuar në Tiranë. Çfarë duhet të dini?</p>
+      <h2>Sektorët kryesorë remote</h2>
+      <ul>
+        <li>Zhvillim software (IT) — lider i qartë</li>
+        <li>Marketing dixhital dhe Content creation</li>
+        <li>Dizajn grafik dhe UX/UI</li>
+        <li>Shërbim klienti (anglisht/italisht)</li>
+        <li>Kontabilitet dhe Finance ndërkombëtare</li>
+      </ul>
+      <h2>Platformat kryesore</h2>
+      <ul>
+        <li>Upwork dhe Freelancer — për freelancer</li>
+        <li>LinkedIn — për punësim të plotë remote</li>
+        <li>Remote.co, We Work Remotely — pozicione remote</li>
+        <li>Toptal — për seniora IT të kualifikuar</li>
+      </ul>
+      <h2>Avantazhet e Shqipërisë për remote work</h2>
+      <p>Kostoja e jetesës relativisht e ulët, zona kohore e favorshme (CET), internet i mirë, dhe popullsi gjithnjë e më e mirëkualifikuar — bëjnë Shqipërinë destinacion gjithnjë e më tërheqës edhe si "digital nomad hub".</p>
+      <p>Krahasoni pagën tuaj aktuale me standardet ndërkombëtare duke përdorur <a href="/krahasim">krahasimin tonë ndërkombëtar</a>.</p>
+    `
+  },
+};
+
+const { slug } = Astro.params;
+const post = posts[slug as string];
+
+if (!post) {
+  return Astro.redirect('/blog');
+}
+---
+
+<Layout title={`${post.title} | kalkul.al`} description={post.meta_description}>
+  <Header />
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-6">
+      <div class="flex items-center gap-2 text-sm text-text-muted mb-4">
+        <a href="/" class="hover:text-primary transition-colors">Kreu</a>
+        <span>›</span>
+        <a href="/blog" class="hover:text-primary transition-colors">Blog</a>
+        <span>›</span>
+        <span class="text-text-main font-medium truncate max-w-xs">{post.title}</span>
+      </div>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-xs text-primary font-semibold bg-primary-light px-3 py-1.5 rounded-full">{post.category}</span>
+        <span class="text-xs text-text-muted">{post.date}</span>
+        <span class="text-xs text-text-muted">· {post.readTime} lexim</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-text-main mb-4">{post.title}</h1>
+    </div>
+
+    <!-- Hero emoji block -->
+    <div class="h-40 bg-gradient-to-br from-primary-light via-blue-50 to-surface rounded-2xl flex items-center justify-center text-7xl mb-8 border border-border">
+      {post.emoji}
+    </div>
+
+    <!-- Article content -->
+    <article class="prose-custom bg-white rounded-2xl border border-border shadow-card p-6 sm:p-10" set:html={post.content} />
+
+    <!-- CTA tools -->
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <a href="/paga" class="flex items-center gap-4 p-5 bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all group">
+        <div class="text-3xl">💵</div>
+        <div>
+          <div class="font-semibold text-text-main group-hover:text-primary transition-colors">Llogarit Pagën Neto</div>
+          <div class="text-sm text-text-muted">Rezultat i menjëhershëm</div>
+        </div>
+        <svg class="w-5 h-5 text-text-muted ml-auto group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="/hipoteka" class="flex items-center gap-4 p-5 bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all group">
+        <div class="text-3xl">🏠</div>
+        <div>
+          <div class="font-semibold text-text-main group-hover:text-primary transition-colors">Llogarit Hipotekën</div>
+          <div class="text-sm text-text-muted">Krahaso 4 banka</div>
+        </div>
+        <svg class="w-5 h-5 text-text-muted ml-auto group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a href="/blog" class="inline-flex items-center gap-2 text-sm text-text-muted hover:text-primary transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Kthehu te të gjithë artikujt
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .prose-custom :global(h2) {
+    @apply text-xl font-bold text-text-main mt-8 mb-3;
+  }
+  .prose-custom :global(p) {
+    @apply text-text-muted leading-relaxed mb-4;
+  }
+  .prose-custom :global(ul), .prose-custom :global(ol) {
+    @apply space-y-2 mb-4 pl-5;
+  }
+  .prose-custom :global(li) {
+    @apply text-text-muted;
+  }
+  .prose-custom :global(ul li) {
+    @apply list-disc;
+  }
+  .prose-custom :global(ol li) {
+    @apply list-decimal;
+  }
+  .prose-custom :global(strong) {
+    @apply text-text-main font-semibold;
+  }
+  .prose-custom :global(a) {
+    @apply text-primary hover:underline;
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout
+  title="About kalkul.al — Free Financial Tools for Albanians"
+  description="kalkul.al is a free financial platform for Albanians. Calculate salary, mortgage and compare banks instantly."
+>
+  <Header />
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+
+    <div class="mb-10">
+      <div class="flex items-center gap-2 text-sm text-text-muted mb-2">
+        <a href="/en/" class="hover:text-primary transition-colors">Home</a>
+        <span>›</span>
+        <span class="text-text-main font-medium">About</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-text-main">About kalkul.al</h1>
+      <p class="text-text-muted mt-2">Why this platform exists and who made it</p>
+    </div>
+
+    <!-- Mission -->
+    <div class="bg-white rounded-2xl border border-border shadow-card p-6 sm:p-8 mb-6">
+      <div class="flex items-start gap-4">
+        <div class="text-4xl flex-shrink-0">🎯</div>
+        <div>
+          <h2 class="text-xl font-bold text-text-main mb-3">Our mission</h2>
+          <p class="text-text-muted leading-relaxed mb-3">
+            Many Albanians don't know exactly how much they take home, what a mortgage will cost them, or how their salary compares to other countries. Financial information is scattered, complicated, or hidden behind banking hours.
+          </p>
+          <p class="text-text-muted leading-relaxed">
+            <strong class="text-text-main">kalkul.al</strong> was created with a simple goal: give every Albanian instant access to the financial tools that normally require a bank appointment, an accountant, or hours of online research.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+      {[
+        { emoji: '💵', title: 'Salary Calculator', desc: 'Official ISSH + health insurance + progressive tax formula. Instant result.', href: '/en/paga' },
+        { emoji: '🏠', title: 'Mortgage Calculator', desc: 'Real rates from Albanian banks. Compare 4 banks with one click.', href: '/en/hipoteka' },
+        { emoji: '🏦', title: 'Bank Comparison', desc: 'Full, up-to-date mortgage rate table from Albanian banks.', href: '/en/bankat' },
+        { emoji: '🌍', title: 'International Comparison', desc: 'How the Albanian salary compares with 6 other countries by profession.', href: '/en/krahasim' },
+      ].map(tool => (
+        <a href={tool.href} class="group flex gap-4 p-5 bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all">
+          <div class="text-3xl flex-shrink-0">{tool.emoji}</div>
+          <div>
+            <div class="font-semibold text-text-main mb-1 group-hover:text-primary transition-colors">{tool.title}</div>
+            <div class="text-sm text-text-muted">{tool.desc}</div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Values -->
+    <div class="bg-white rounded-2xl border border-border shadow-card p-6 sm:p-8 mb-6">
+      <h2 class="text-xl font-bold text-text-main mb-5">Our principles</h2>
+      <div class="space-y-4">
+        {[
+          { icon: '🔓', title: 'Free forever', desc: 'All tools are free, no registration, no limits.' },
+          { icon: '🎯', title: 'Accuracy', desc: 'Formulas are based on current Albanian legislation and official bank rates.' },
+          { icon: '📱', title: 'Mobile-first', desc: 'Designed for mobile first — because most Albanians access the internet from their phone.' },
+          { icon: '🔒', title: 'No personal data', desc: 'We store nothing. Calculations happen directly in your browser.' },
+        ].map(v => (
+          <div class="flex items-start gap-4">
+            <div class="text-2xl flex-shrink-0">{v.icon}</div>
+            <div>
+              <div class="font-semibold text-text-main mb-0.5">{v.title}</div>
+              <div class="text-sm text-text-muted">{v.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl flex-shrink-0">⚠️</div>
+        <div>
+          <h3 class="font-semibold text-amber-800 mb-2">Legal disclaimer</h3>
+          <p class="text-sm text-amber-700 leading-relaxed">
+            The information provided by kalkul.al is informative and indicative in nature. It does not replace professional financial, legal or tax advice. Bank rates may change. Always contact the bank or a qualified advisor before making important financial decisions.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <Footer />
+</Layout>

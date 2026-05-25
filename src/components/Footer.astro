@@ -1,0 +1,77 @@
+---
+const year = new Date().getFullYear();
+const currentPath = Astro.url.pathname;
+const isEn = currentPath.startsWith('/en');
+const prefix = isEn ? '/en' : '';
+const homeHref = isEn ? '/en/' : '/';
+---
+
+<footer class="bg-white border-t border-border mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <a href={homeHref} class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 bg-primary rounded-lg flex items-center justify-center">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <span class="font-bold text-lg text-text-main">kalkul<span class="text-primary">.al</span></span>
+        </a>
+        <p class="text-sm text-text-muted leading-relaxed">
+          {isEn
+            ? 'Free financial tools for Albania. Calculate, compare, decide.'
+            : 'Mjetet financiare falas për shqiptarët. Llogarit, krahaso, vendos.'
+          }
+        </p>
+      </div>
+
+      <!-- Tools -->
+      <div>
+        <h4 class="text-sm font-semibold text-text-main mb-3">{isEn ? 'Tools' : 'Mjetet'}</h4>
+        <ul class="space-y-2">
+          <li><a href={`${prefix}/paga`} class="text-sm text-text-muted hover:text-primary transition-colors">{isEn ? 'Salary Calculator' : 'Llogaritësi i Pagës'}</a></li>
+          <li><a href={`${prefix}/hipoteka`} class="text-sm text-text-muted hover:text-primary transition-colors">{isEn ? 'Mortgage Calculator' : 'Llogaritësi i Hipotekës'}</a></li>
+          <li><a href={`${prefix}/bankat`} class="text-sm text-text-muted hover:text-primary transition-colors">{isEn ? 'Bank Comparison' : 'Krahasim Bankash'}</a></li>
+          <li><a href={`${prefix}/krahasim`} class="text-sm text-text-muted hover:text-primary transition-colors">{isEn ? 'International Salaries' : 'Krahasim Ndërkombëtar'}</a></li>
+        </ul>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <h4 class="text-sm font-semibold text-text-main mb-3">{isEn ? 'Info' : 'Informacion'}</h4>
+        <ul class="space-y-2">
+          <li><a href={`${prefix}/blog`} class="text-sm text-text-muted hover:text-primary transition-colors">Blog</a></li>
+          <li><a href={`${prefix}/about`} class="text-sm text-text-muted hover:text-primary transition-colors">{isEn ? 'About' : 'Rreth nesh'}</a></li>
+          {isEn
+            ? <li><a href="/" class="text-sm text-text-muted hover:text-primary transition-colors">🇦🇱 Shqip</a></li>
+            : <li><a href="/en/" class="text-sm text-text-muted hover:text-primary transition-colors">🇬🇧 English</a></li>
+          }
+          <li><a href="/es/" class="text-sm text-text-muted hover:text-primary transition-colors">🇪🇸 Español</a></li>
+        </ul>
+      </div>
+
+      <!-- Disclaimer -->
+      <div>
+        <h4 class="text-sm font-semibold text-text-main mb-3">{isEn ? 'Note' : 'Shënim'}</h4>
+        <p class="text-xs text-text-muted leading-relaxed">
+          {isEn
+            ? 'Data is indicative and may not reflect current bank conditions. Always consult your bank before any financial decision.'
+            : 'Të dhënat janë vetëm indikative dhe mund të mos pasqyrojnë kushtet aktuale të bankave. Konsultohuni gjithmonë me bankën tuaj para çdo vendimi financiar.'
+          }
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-text-muted">© {year} kalkul.al — {isEn ? 'All rights reserved' : 'Të gjitha të drejtat e rezervuara'}</p>
+      <div class="flex items-center gap-4">
+        <a href={`${prefix}/about`} class="text-xs text-text-muted hover:text-primary transition-colors">{isEn ? 'About' : 'Rreth nesh'}</a>
+        <span class="text-border">·</span>
+        <span class="text-xs text-text-muted">{isEn ? 'Made with ❤️ for Albanians' : 'Bërë me ❤️ për shqiptarët'}</span>
+      </div>
+    </div>
+  </div>
+</footer>

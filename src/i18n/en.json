@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "paga": "Salary",
+    "hipoteka": "Mortgage",
+    "bankat": "Banks",
+    "krahasim": "Compare",
+    "blog": "Blog"
+  },
+  "home": {
+    "hero_title": "Calculate your salary and mortgage in Albania",
+    "hero_subtitle": "The simplest financial tools for Albanians",
+    "cta_paga": "Calculate Salary",
+    "cta_hipoteka": "Calculate Mortgage"
+  },
+  "paga": {
+    "title": "Net Salary Calculator",
+    "input_bruto": "Gross monthly salary (ALL)",
+    "tipo_privat": "Private employee",
+    "tipo_publik": "Public employee",
+    "tipo_vete": "Self-employed",
+    "btn_calcular": "Calculate",
+    "result_neto": "Net salary",
+    "inequality_title": "Why the average lies"
+  },
+  "hipoteka": {
+    "title": "Mortgage Calculator",
+    "input_vlera": "Property value (EUR)",
+    "input_paradhenie": "Down payment (%)",
+    "input_afati": "Term (years)",
+    "btn_calcular": "Calculate",
+    "result_kest": "Monthly payment"
+  },
+  "disclaimer": "Data is indicative. Consult your bank for official terms."
+}

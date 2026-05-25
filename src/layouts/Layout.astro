@@ -1,0 +1,183 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  article?: {
+    publishedAt: string;
+    modifiedAt?: string;
+    category?: string;
+  };
+}
+
+const SITE = 'https://kalkul.al';
+const currentPath = Astro.url.pathname;
+const isEn = currentPath.startsWith('/en');
+const isEs = currentPath.startsWith('/es');
+const lang = isEn ? 'en' : isEs ? 'es' : 'sq';
+const locale = isEn ? 'en_GB' : isEs ? 'es_ES' : 'sq_AL';
+
+const defaultDesc = isEn
+  ? 'Free financial tools for Albania — net salary calculator, mortgage comparison, and international salary benchmarks.'
+  : 'Mjetet financiare falas për shqiptarët — llogarit pagën neto, hipotekën dhe krahaso bankat shqiptare.';
+
+const {
+  title,
+  description = defaultDesc,
+  ogImage = '/og-default.svg',
+  article,
+} = Astro.props;
+
+const canonical = SITE + currentPath;
+const ogImageAbsolute = SITE + ogImage;
+
+// Page-specific hreflang (SQ <-> EN)
+// Blog posts have different slugs — fallback to blog index in the other language
+const isBlogPost = /\/blog\/.+/.test(currentPath);
+let sqUrl: string;
+let enUrl: string;
+
+if (isEn) {
+  enUrl = canonical;
+  const sqPath = currentPath.replace(/^\/en/, '') || '/';
+  sqUrl = isBlogPost ? SITE + '/blog' : SITE + sqPath;
+} else {
+  sqUrl = canonical;
+  enUrl = isBlogPost ? SITE + '/en/blog' : SITE + '/en' + currentPath;
+}
+
+// Page type detection for JSON-LD
+const isHomepage = currentPath === '/' || currentPath === '/en/';
+const isCalculator = /\/(paga|hipoteka|bankat|krahasim)(\/|$)/.test(currentPath);
+const calcNames: Record<string, string> = {
+  paga: isEn ? 'Albania Net Salary Calculator' : 'Llogaritësi i Pagës Neto',
+  hipoteka: isEn ? 'Albania Mortgage Calculator' : 'Llogaritësi i Hipotekës',
+  bankat: isEn ? 'Albanian Bank Rate Comparison' : 'Krahasim i Bankave Shqiptare',
+  krahasim: isEn ? 'International Salary Comparison' : 'Krahasim Ndërkombëtar i Pagave',
+};
+const pathSegments = currentPath.replace(/^\/en\//, '/').split('/').filter(Boolean);
+const calcKey = pathSegments[0] as keyof typeof calcNames;
+
+// JSON-LD structures
+const orgSchema = {
+  '@type': 'Organization',
+  name: 'kalkul.al',
+  url: SITE,
+  logo: `${SITE}/favicon.svg`,
+  sameAs: [],
+};
+
+const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'kalkul.al',
+  url: SITE,
+  description: 'Free financial tools for Albania',
+  inLanguage: lang,
+  publisher: orgSchema,
+};
+
+const webAppSchema = isCalculator ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: calcNames[calcKey] || title,
+  url: canonical,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  inLanguage: lang,
+} : null;
+
+const articleSchema = article ? {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: canonical,
+  datePublished: article.publishedAt,
+  dateModified: article.modifiedAt || article.publishedAt,
+  author: orgSchema,
+  publisher: orgSchema,
+  inLanguage: lang,
+} : null;
+
+// Breadcrumb
+const breadcrumbItems = pathSegments.map((seg, i) => {
+  const href = '/' + pathSegments.slice(0, i + 1).join('/');
+  const nameMap: Record<string, string> = {
+    en: 'English', es: 'Español', paga: isEn ? 'Salary' : 'Paga',
+    hipoteka: isEn ? 'Mortgage' : 'Hipoteka', bankat: isEn ? 'Banks' : 'Bankat',
+    krahasim: isEn ? 'Compare' : 'Krahasim', blog: 'Blog', about: isEn ? 'About' : 'Rreth nesh',
+  };
+  return {
+    '@type': 'ListItem',
+    position: i + 2,
+    name: nameMap[seg] || seg,
+    item: SITE + href,
+  };
+});
+
+const breadcrumbSchema = !isHomepage && breadcrumbItems.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'kalkul.al', item: SITE + (isEn ? '/en/' : '/') },
+    ...breadcrumbItems,
+  ],
+} : null;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1B4FD8" />
+  <meta name="author" content="kalkul.al" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content={article ? 'article' : 'website'} />
+  <meta property="og:site_name" content="kalkul.al" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageAbsolute} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={locale} />
+  {isEn && <meta property="og:locale:alternate" content="sq_AL" />}
+  {!isEn && <meta property="og:locale:alternate" content="en_GB" />}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@kalkul_al" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageAbsolute} />
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="sq" href={sqUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={sqUrl} />
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
+  {webAppSchema && <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />}
+  {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+  {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
+
+  <!-- Favicon & Fonts -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-surface font-sans text-text-main antialiased">
+  <slot />
+</body>
+</html>
